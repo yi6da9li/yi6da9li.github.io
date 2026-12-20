@@ -7,43 +7,100 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title data-i18n-title="title_knowledge">航运知识库 | 航运派 · Trans Pi</title>
+  <meta name="description" content="航运知识库，系统梳理航运物流知识框架，涵盖信用证审单、提单条款、美国海关新规、欧盟关税与 CTPAT 等专题，以法规原文与实操经验为依据，提供可复用的方法论与速查工具。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-knowledge-list.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=clean-20261018" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
   <link rel="stylesheet" href="article.css?v=imo-article-20261001" />
-  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261024" />
-  <script src="assets/i18n.js?v=i18n4-20261024" defer></script>
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
 <!-- 导航栏 -->
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" /><span data-i18n="brand_nav">航运派</span></div>
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
 <div class="nav-actions">
-            <input type="checkbox" id="navToggle" class="nav-toggle-cb" />
         <div class="lang-switch" role="group" aria-label="Language / 语言">
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <label for="navToggle" class="nav-toggle" aria-label="展开导航菜单"><span></span><span></span><span></span></label>
-        <div class="nav-links">
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
         <a href="about.html" data-i18n="nav_about">关于</a>
         <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
       </div>
       </div>
     </div>
   </nav>
 
   <!-- 文章列表 -->
-  <section class="article-list">
+  <section class="article-list" id="main" tabindex="-1">
     <div class="container article-list-inner">
       <a class="article-list-back" href="index.html#about" data-i18n="back_home">← 返回首页</a>
 
       <span class="eyebrow">KNOWLEDGE</span>
       <h1 class="article-list-title" data-i18n="knowledge_title">航运知识库</h1>
       <p class="article-list-desc" data-i18n="knowledge_desc">系统性梳理航运物流知识框架，打造可复用的方法论与最佳实践。每一篇文章都是一次知识的沉淀，每一次阅读都是一次新的探索。</p>
+
+      <a class="article-item" href="article-ctpat-certified-verify.html">
+        <div class="article-item-cat">CTPAT · 资质核验</div>
+        <div class="article-item-title">美国报关行的 CTPAT certified 资格到底怎么验</div>
+        <div class="article-item-excerpt">CBP 官网不公布 Certified 报关行名单：CTPAT 会员可用 SVI 在 Portal 3.0 持续监控对方资格状态（Certified / Certified and Validated，失效或暂停自动通知）；非会员靠认证信、带日期门户截图、SVI 号码及 Permitted Customs Brokers执照四项文件核实。附英文索证邮件模板与 Portal 3.0 使用要点。</div>
+        <div class="article-item-meta">航运派威廉 · 2026-12-14 · 航运知识库</div>
+      </a>
+
+      <a class="article-item" href="article-cbp-csms-70652318.html">
+        <div class="article-item-cat">CBP 新规 · 执行过渡期</div>
+        <div class="article-item-title">深度解读｜美国海关发布 CSMS # 70652318：外国进口商（Foreign IOR）新规迎来执行过渡期</div>
+        <div class="article-item-excerpt">解读 CBP 2026-12-11 发布的 CSMS # 70652318：报关行 CTPAT 资质临时从 validated 放宽至 certified；2027-01-05 至 2027-05-05 期间 ACE 系统仅发警告不拒单，硬性拦截推迟至 5 月 5 日后。生效日期、3461/7501 表 IOR 属性勾选、19 CFR Part 111 报关行尽职调查三项要求不变，并给出企业三步实操建议。</div>
+        <div class="article-item-meta">航运派威廉 · 2026-12-12 · 航运知识库</div>
+      </a>
+
+      <a class="article-item" href="article-cbp-foreign-ior-ifr.html">
+        <div class="article-item-cat">CBP 新规 · IOR 主体资格</div>
+        <div class="article-item-title">穿透空壳与主体权博弈：美国 CBP 新规如何重塑贸易与报关生态</div>
+        <div class="article-item-excerpt">解读 2026-11-06 发布的中期最终规则《外国备案进口商的提高要求》（USCBP-2026-1387; CBP Dec. 26-19）：新增 Part 110 穿透式定义受益所有人（实质控制或持股不少于 25%）、美国 IOR 须满足 51% 美国受益所有人或在美不动产条件、外国 IOR 只能走自身 CTPAT validated 或绑定 CTPAT 验证报关行两条通道；报关行须依 § 111.29 做尽职调查并留存 5 年，最迟 2027-05-06 前全面合规。</div>
+        <div class="article-item-meta">航运派威廉 · 2026-11-07 · 航运知识库</div>
+      </a>
+
+      <a class="article-item" href="article-ctpat-terms.html">
+        <div class="article-item-cat">CTPAT · 概念辨析</div>
+        <div class="article-item-title">Permitted Customs Broker、CTPAT certified、validated、AEO、MRA：五个词，一次讲清</div>
+        <div class="article-item-excerpt">Permitted Customs Broker 是美国报关行法定准入，CTPAT certified 是入会、validated 才是 CBP 实地验证；AEO 是 WCO SAFE 框架下的国际统称，MRA 是海关之间的互认安排。文章拆成四个问题：能不能做、被不被信任、国际上叫什么、这份信任能不能互通；并说明 2027-01-05 起 IOR 新规只认 validated，中美之间暂无生效 MRA。</div>
+        <div class="article-item-meta">航运派威廉 · 2026-12-08 · 航运知识库</div>
+      </a>
+
+      <a class="article-item" href="article-ctpat-brokers.html">
+        <div class="article-item-cat">CTPAT · 报关行名录</div>
+        <div class="article-item-title">CTPAT 持牌报关行名单</div>
+        <div class="article-item-excerpt">美国海关 CBP「海关—商贸反恐伙伴计划」（CTPAT）已通过验证的报关行公开名录，共 663 家，含备案代码、公司名、城市、州与联系电话。支持实时搜索与按州筛选。本页内容最近更新于 2026-11-25，数据源于 CBP 官网公开信息，最新名单请以 CBP 官网公布为准。</div>
+        <div class="article-item-meta">航运派整理 · 2026-11-25 · 航运知识库</div>
+      </a>
+
+      <a class="article-item" href="article-port-directory.html">
+        <div class="article-item-cat">港口名录 · 名称普及</div>
+        <div class="article-item-title">全球港口中英文名称名录</div>
+        <div class="article-item-excerpt">依据劳氏日报（Lloyd’s List）2026 全球百大集装箱港口榜单及港口圈 2025 年榜单整理，收录全球 102 个主要海运集装箱港口的中文名与英文名，按九大区域分组。仅列港口本体，不按吞吐量排名，支持中英文实时搜索与区域筛选。本页内容最近更新于 2026-11-25。</div>
+        <div class="article-item-meta">航运派整理 · 2026-11-25 · 航运知识库</div>
+      </a>
+
+      <a class="article-item" href="article-lc-lowercase.html">
+        <div class="article-item-cat">信用证 · 字母大小写</div>
+        <div class="article-item-title">信用证上真的不能出现小写字母吗？</div>
+        <div class="article-item-excerpt">和跟单、做单证或跟银行结算打交道的朋友，多半听过这条"铁律"：信用证内容必须用全大写，小写会报错或被算不符点。本文从 SWIFT MT700 的字段格式定义讲起——a 代表纯大写、n 代表纯数字，而关键的 x 明确"upper and lower case allowed"，像 Tag 20 / 39C / 42M / 42P / 44D 都带 x，小写系统根本不报错；只有 Tag 32B 的币种代码被锁死为 3!a 必须大写。再解释为什么行业仍习惯全大写，以及日常收到、制单、开证时分别该怎么应对。</div>
+        <div class="article-item-meta">航运派威廉 · 2026-10-23 · 航运知识体系</div>
+      </a>
 
       <a class="article-item" href="article-bl-100-500.html">
         <div class="article-item-cat">提单条款 · Paramount Clause</div>

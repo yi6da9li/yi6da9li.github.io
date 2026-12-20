@@ -3,6 +3,26 @@
    说明：仅切换「界面骨架」文字（导航/页脚/板块标题/导语/按钮）；
         文章正文、书目条目、工具内部界面按需求保留中文。 */
 
+/* 跳转到主内容（键盘用户 skip link，聚焦时显现；全站通用） */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 12px 18px;
+  background: #D4AF37;
+  color: #0B1221;
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 16px; outline: 2px solid #fff; outline-offset: 2px; }
+[id="main"]:focus { outline: none; }
+
 /* 语言切换按钮（胶囊双态） */
 .lang-switch {
   display: inline-flex;

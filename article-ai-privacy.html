@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>AI 隐私边界：便利的尽头，是数据的尽头吗？ | 航运派</title>
+  <meta name="description" content="航运派 AI 拾光阁科普，解析输入 AI 的三类隐私风险，包括输入泄露、训练数据反推与提示注入越权，给出最小必要、敏感不出口的稳妥做法，助你既用好工具又守住数据边界。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ai-privacy.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=port-w43-article-20261018" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <span class="eyebrow">AI 拾光阁</span>
+      <h1 class="article-title">AI 隐私边界：便利的尽头，是数据的尽头吗？</h1>
+      <div class="article-meta">航运派威廉 · 2026-10-05 · 阅读约 7 分钟</div>
+      <p class="article-lede">你输入 AI 的每一句话，都可能成为训练或审核的数据。三类隐私风险——输入泄露、训练数据反推、提示注入越权——意味着"最小必要、敏感不出口"才是稳妥姿势。</p>
+
+      <h2>一、你喂给 AI 的，可能不是"说过就忘"</h2>
+      <p>很多人把 AI 当成"树洞"：把客户名单、病历、合同、公司代码、甚至身份证号直接贴进对话框。这里有一个常被忽略的事实——<strong>你输入的每一句话，都可能成为模型训练或人工审核的数据</strong>。</p>
+      <p>大多数免费/公开的大模型服务，默认会收集用户对话用于改进产品，除非你手动关闭"对话历史/训练参与"。这意味着：你以为的一次性提问，可能长期留存在服务商的系统里。</p>
+
+      <h2>二、三类隐私风险</h2>
+      <p><strong>1. 输入泄露（你主动给的）</strong></p>
+      <p>把敏感信息（个人隐私、商业机密、未公开财报）直接输入 AI，服务商、运维人员、甚至未来的训练数据集都可能看到。曾有员工把公司源码贴进公开 AI，导致机密外泄。</p>
+      <p><strong>2. 训练数据反推（模型"记"住的）</strong></p>
+      <p>如果某条独特数据被反复用于训练，它可能被模型"背下来"，别人用巧妙的 Prompt 就能把它"套"出来。这就是所谓的<strong>训练数据萃取攻击</strong>。越是小众、越少人知道的信息，越容易被精准还原。</p>
+      <p><strong>3. 提示注入与越权</strong></p>
+      <p>AI 应用（比如接了邮箱、日历、数据库的智能体）可能被恶意指令诱导，越权读取本不该给它的数据。你授权它"读邮件"，攻击者就可能通过一封邮件里的指令，让它把邮件内容发走。</p>
+
+      <h2>三、法律给你的底牌</h2>
+      <p>以中国为例，<strong>《个人信息保护法》（PIPL，2021 年施行）</strong>是核心：</p>
+      <ul>
+        <li>处理个人信息需有<strong>合法基础</strong>（同意、合同必要等），敏感个人信息（生物识别、医疗健康、金融账户等）需<strong>单独同意</strong>；</li>
+        <li>向境外提供个人信息有严格限制（出境安全评估等）；</li>
+        <li>个人有知情权、删除权、撤回同意权；</li>
+        <li>自动决策（纯 AI 决定影响你权益）需保证透明、可解释，你有权要求说明并拒绝仅由机器决定。</li>
+      </ul>
+      <p>全球层面，欧盟 GDPR、美国各州隐私法也普遍要求：告知用途、最小必要、可撤回、数据安全。</p>
+      <p>此外，针对 AI 内容本身，2025–2026 年中外都强化了"可识别、可追溯"治理，与隐私保护相互叠加：中国《人工智能生成合成内容标识办法》（国家网信办等四部门发布，<strong>2025 年 9 月 1 日施行</strong>）要求 AI 生成内容加显式+隐式标识，配套强制国标 GB 45438-2025 同步生效；欧盟《AI 法案》第 50 条（<strong>2026 年 8 月 2 日起适用</strong>）要求生成式 AI 以机器可读方式给合成内容打标。这些规则以"内容真实性/透明度"为出发点，但也意味着平台会留存更多生成与传播痕迹——对个人而言，发 AI 内容要主动声明；对企业而言，AI 处理的个人信息还叠加了 PIPL 的严格义务（告知、单独同意、出境评估等）。</p>
+
+      <h2>四、个人怎么用才安全</h2>
+      <ol>
+        <li><strong>默认不输入敏感信息</strong>。把 AI 当"公开论坛"，别贴密码、身份证、病历、合同原文。</li>
+        <li><strong>脱敏后再问</strong>。把"张三，身份证 310…"改成"某客户，身份证号略"，核心问题照样能问。</li>
+        <li><strong>关掉训练参与</strong>。在设置里关闭"用我的数据改进模型"，敏感场景优先用支持"不留存"的企业版/本地版。</li>
+        <li><strong>少用"授权全量数据"的插件</strong>。给智能体开邮箱/网盘权限前，想清楚它会不会被诱导乱发。</li>
+        <li><strong>企业场景走合规通道</strong>。用签了保密条款的商用 API，而非把机密喂给公开聊天框。</li>
+      </ol>
+
+      <h2>五、企业的边界在哪</h2>
+      <ul>
+        <li><strong>员工侧的红线</strong>：明文禁止把客户隐私、源代码、经营数据输入未授权 AI；配 DLP（数据防泄漏）拦截敏感外发。</li>
+        <li><strong>选型侧的红线</strong>：用通过安全合规认证、可签数据处理协议的供应商；敏感业务优先私有化/本地部署。</li>
+        <li><strong>治理侧的红线</strong>：建立 AI 使用规范、定期审计、对 AI 处理的个人信息做影响评估（PIA）。</li>
+      </ul>
+
+      <h2>六、一句话记住</h2>
+      <blockquote>隐私边界 = 你能接受"这段话被第三个人看到"吗？能，再发给 AI；不能，先脱敏。</blockquote>
+      <p>AI 的便利是真，数据的代价也是真。<strong>最小必要、留痕可控、敏感不出口</strong>——把这条线划清，你既能用好 AI，又不把底裤交出去。</p>
+
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>

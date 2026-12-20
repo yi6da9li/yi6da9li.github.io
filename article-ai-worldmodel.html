@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>什么是世界模型？从"在梦里学开车"到 AI 认识物理世界 | 航运派</title>
+  <meta name="description" content="航运派 AI 拾光阁科普，讲清世界模型这一热词的概念与由来，从在梦里学开车讲起，说明 AI 如何认识物理世界、预测未来状态，并结合研究进展助你判断它的价值与边界。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ai-worldmodel.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=port-w43-article-20261114" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <span class="eyebrow">AI 拾光阁</span>
+      <h1 class="article-title">什么是「世界模型」？——从"在梦里学开车"到 AI 认识物理世界</h1>
+      <div class="article-meta">航运派威廉 · 2026-11-14 · 阅读约 12 分钟</div>
+      <p class="article-lede">世界模型（World Model）是这两年 AI 圈最热的关键词之一。有人说它是 AI 从"会聊天"走向"能行动、懂物理"的关键一步；杨立昆（Yann LeCun）说，纯靠预测下一个词，AI 永远摸不到人类级别的智能，我们需要的是"能理解物理现实的世界模型"。那么，世界模型到底是什么？它从哪来、现在做到了什么程度、又有哪些局限？这篇科普帮你一口气理清。</p>
+
+      <h2>一、概念介绍：AI 心里的"小世界"</h2>
+      <p>一句话概括：<strong>世界模型，就是让 AI 在内部为外部世界建立一个"可预测的动态模型"，在真正行动之前，先在脑子里"预演"未来。</strong></p>
+      <p>人其实一直在这么做。下棋时，你会在脑中推演"我走这步，对手大概率怎么应，再走那步会怎样"；过马路前，你会本能判断"那辆车还要三秒才到，现在能过"。这种在心里"模拟世界"的能力，心理学叫<strong>心智模型（mental model）</strong>，神经科学里也有"内部模拟理论"——我们并不是只靠条件反射行动，而是先在脑中跑了一遍"如果……会怎样"。</p>
+      <p>在 AI 里，世界模型就是给机器装上这样一个"内心模拟器"：</p>
+      <ul>
+        <li>它<strong>观察</strong>当前世界的状态（比如一张游戏画面，或机器人摄像头看到的房间）；</li>
+        <li>给定一个<strong>动作</strong>（踩油门、转向、伸手去拿杯子）；</li>
+        <li>它<strong>预测</strong>下一刻世界大致会变成什么样（车往前开了、杯子被拿起来了）；</li>
+        <li>智能体（agent）就可以在真正动手前，先在模型里反复试错、挑出"后果最好"的那条动作序列。</li>
+      </ul>
+      <p>这里要分清两个容易混淆的概念：</p>
+      <ol>
+        <li><strong>世界模型 ≠ 会生成视频的模型。</strong> 文生视频、Sora 这类工具也能"想象"未来画面，但它们主要追求"好看、连贯"，并不一定能拿来预测"我这个动作会带来什么后果"、供智能体做决策。世界模型的核心目的，是<strong>服务于规划与决策</strong>，而不是单纯产出画面。</li>
+        <li><strong>世界模型 ≠ 大语言模型（LLM）。</strong> LLM 通过预测"下一个词"隐式学了一些世界常识，但它是"只懂文字、没真正见过物理世界"的"健谈却没经验的人"（李飞飞语）。世界模型强调<strong>显式地、可用于"行动—后果"推演</strong>的对世界的建模。</li>
+      </ol>
+      <p>按"如何预测未来"，世界模型大致分两派：</p>
+      <ul>
+        <li><strong>生成式</strong>：直接生成未来的像素、视频或潜空间表征（如 Genie、Cosmos）；</li>
+        <li><strong>非生成式</strong>：不在像素层面重建细节，而是在抽象"表征空间"里预测未来（如 LeCun 的 JEPA），把不可预测的细节直接丢掉。</li>
+      </ul>
+
+      <h2>二、理论基础（简单介绍）</h2>
+      <p>世界模型并不是凭空冒出来的，它的根扎在三块土壤里：</p>
+      <h3>1. 基于模型的强化学习（Model-based RL）</h3>
+      <p>强化学习训练智能体做决策，分两条路：<strong>无模型（model-free）</strong> 直接学"什么情况下该做什么动作"；<strong>基于模型（model-based）</strong> 则先学一个"环境模拟器"（也就是世界模型），再在模拟器里规划。世界模型，本质上就是这个"内心模拟器"。</p>
+      <h3>2. 潜空间动力学（Latent Dynamics）</h3>
+      <p>高维的原始观测（一帧 64×64 的游戏画面有上万像素）太"重"，直接预测不现实。办法是先用一个编码器把它<strong>压缩成低维的"潜向量"</strong>，再在这个低维空间里预测"下一帧的潜向量会是什么"。这就是 2018 年那篇奠基论文的核心思路（详见第三节）。</p>
+      <h3>3. 预测编码与内部模拟（认知科学源头）</h3>
+      <p>神经科学家卡尔·弗里斯顿（Karl Friston）的"自由能原理"认为，大脑本质上是一台"不断预测、并最小化预测误差"的机器。更早的认知科学（如 Hesslow 的"内部模拟理论"）也提出，思维是"在心里模拟动作与后果"。世界模型，可以看作这套思想的工程化版本。图灵奖得主施米德胡伯（Jürgen Schmidhuber）早在 1990 年前后就开始研究"会建模世界的、由好奇心驱动"的智能体——现代世界模型的概念，他算是鼻祖之一。</p>
+      <h3>4. 联合嵌入预测架构 JEPA（LeCun 的方案）</h3>
+      <p>杨立昆认为，强迫模型预测"未来每一像素/每一个词"既算不动、也浪费算力（草的精确纹理、天空的准确颜色本就不可预测）。他提出的 <strong>JEPA（Joint Embedding Predictive Architecture，联合嵌入预测架构）</strong> 主张：在<strong>抽象的表征空间</strong>里预测"未来/缺失部分"的表征，而不是重建原始细节。这构成了他"非生成式世界模型"路线的基础。</p>
+
+      <h2>三、发展历程：一条逐渐清晰的线索</h2>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>时间</th><th>里程碑</th><th>意义</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1990s</td><td><strong>认知科学"内部模拟理论"；Schmidhuber 早期"世界模型/好奇心"研究</strong></td><td>概念雏形</td></tr>
+          <tr><td>2018</td><td><strong>David Ha &amp; Jürgen Schmidhuber 论文《World Models》（NeurIPS）</strong></td><td>现代世界模型概念定型：VAE 压缩视觉 + MDN-RNN 记忆动力学 + 极简控制器，在"梦境"里训练策略，CarRacing 跑出 906/1000 分</td></tr>
+          <tr><td>2019</td><td><strong>DeepMind MuZero</strong>：不依赖已知规则，靠学到的模型规划（棋类/Atari）</td><td>世界模型思想用于通用规划</td></tr>
+          <tr><td>2019–2023</td><td><strong>Dreamer 系列</strong>（Danijar Hafner）：RSSM 潜空间世界模型，跨域控制</td><td>模型基 RL 的标杆</td></tr>
+          <tr><td>2022.6</td><td>LeCun 发布立场论文《A Path Towards Autonomous Machine Intelligence》，提出 <strong>JEPA</strong></td><td>非生成式世界模型路线</td></tr>
+          <tr><td>2023</td><td><strong>I-JEPA</strong>（图像，CVPR 2023）；Wayve <strong>GAIA-1</strong>（自动驾驶世界模型）</td><td>自监督视频/驾驶世界模型起步</td></tr>
+          <tr><td>2024.2</td><td>DeepMind <strong>Genie 1</strong>（110 亿参数，单张图变可玩关卡）</td><td>可交互环境生成登场</td></tr>
+          <tr><td>2024.2</td><td>UC 伯克利 <strong>LWM</strong>：百万 token 上下文的视频—语言长序列模型</td><td>"大世界模型"名称另一来源</td></tr>
+          <tr><td>2024.3</td><td><strong>V-JEPA</strong>（视频）</td><td>视频预测避开像素重建</td></tr>
+          <tr><td>2024.9</td><td>李飞飞创立 <strong>World Labs</strong> 走出隐身（2.3 亿美元融资，约 10 亿估值），主打"空间智能"</td><td>几何优先的世界模型创业潮</td></tr>
+          <tr><td>2024.12</td><td><strong>Genie 2</strong>：单图生成可玩 3D 世界（数十秒）</td><td>向 3D 交互迈进</td></tr>
+          <tr><td>2025.1（CES）</td><td>NVIDIA <strong>Cosmos</strong> 世界基础模型平台发布</td><td>面向"物理 AI"的工业级平台</td></tr>
+          <tr><td>2025.3</td><td>Wayve <strong>GAIA-2</strong>；NVIDIA <strong>GR00T N1</strong> 人形机器人</td><td>世界模型进入机器人本体</td></tr>
+          <tr><td>2025.6</td><td><strong>V-JEPA 2</strong>（12 亿参数，零样本机器人规划）；LeCun 年底离开 Meta</td><td>JEPA 路线走向机器人</td></tr>
+          <tr><td>2025.8</td><td>DeepMind <strong>Genie 3</strong>：实时交互，720p/24fps，分钟级一致性</td><td>首个"实时可玩"通用世界模型</td></tr>
+          <tr><td>2025.11</td><td>World Labs 首款商用产品 <strong>Marble</strong>（持久、可下载的 3D 世界）</td><td>3D 原生路线落地</td></tr>
+          <tr><td>2025.11</td><td><strong>LeJEPA</strong>（可证明"防坍缩"的训练方法）</td><td>让 JEPA 训练更稳</td></tr>
+          <tr><td>2026.3</td><td>LeCun 创立 <strong>AMI Labs</strong>（巴黎），据报融资约 10.3 亿美元、估值 35 亿美元</td><td>押注 JEPA 路线商业化</td></tr>
+          <tr><td>2026.6</td><td>NVIDIA <strong>Cosmos 3</strong>：统一"前向/逆向/联合动力学"的混合 Transformer</td><td>把"预测未来"与"反推动作"合为一体，本身就是策略</td></tr>
+          <tr><td>2026.7–8</td><td>中国世界模型浪潮（WAIC、世界机器人大会）：Pelican-Unify、Act2Goal、卡奥斯工业世界模型、索辰世界物理模型、大晓 Kairos 等</td><td>具身/工业场景集中爆发</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>四、当前代表产品</h2>
+      <h3>1. Google DeepMind —— Genie 系列（Genie 1 / 2 / 3）</h3>
+      <p>从单张图片或一段文本，生成"可玩、可用动作控制"的虚拟环境，主要用来训练和评估 AI 智能体（比如 DeepMind 的 SIMA 智能体就是在 Genie 造出的世界里练出来的）。Genie 3 已实现<strong>实时交互</strong>：给定文本提示，能生成 720p、每秒 24 帧、可连续交互数分钟、且"记得约一分钟前画面"的动态世界，还能中途"下令改变世界"（如下雨、出现新角色）。</p>
+      <h3>2. NVIDIA —— Cosmos</h3>
+      <p>在 CES 2025 发布，定位是"物理 AI"（自动驾驶、机器人）的<strong>世界基础模型平台</strong>，而非单纯研究 demo。它提供扩散式与自回归式两类视频世界模型，可用文本、图像、视频、机器人传感器数据等组合生成"符合物理规律"的视频；并能把真实驾驶数据"放大"成海量虚拟里程，破解自动驾驶的数据瓶颈。Cosmos 已开放权重，早期采用者包括 1X、Agility Robotics、Figure AI、Foretellix、Skild AI、Uber 等。</p>
+      <h3>3. World Labs（李飞飞）—— 空间智能 / 大型世界模型（LWM）</h3>
+      <p>走"几何优先、3D 原生"的路子：不是逐帧生成视频，而是先生成一个<strong>几何一致、可持久存在、可下载导出</strong>的 3D 世界（高斯泼溅 / 网格 / 视频格式），可导入 Unity、Unreal 等引擎。首款产品 Marble（2025.11）支持文本、单图、视频、全景或粗略 3D 布局输入；后续新代模型 Atlas 还能做"相机路径控制生成、空间重建、时空仿真"。</p>
+      <h3>4. Wayve —— GAIA-1 / GAIA-2</h3>
+      <p>动作条件化的<strong>自动驾驶世界模型</strong>：把自车方向盘、油门等控制指令作为模型输入，生成"如果这么开，前方场景会怎样"的视频。它不追求日常娱乐，而是专门用来<strong>合成真实车队极少遇到的罕见场景</strong>，做训练数据与安全性压力测试。</p>
+      <h3>5. Decart / Oasis —— 实时可玩游戏世界模型</h3>
+      <p>用一个 Transformer 逐帧实时生成可交互的游戏世界（如 Minecraft），玩家每一个操作都即时改变后续画面，是"游戏即生成"的代表。</p>
+      <h3>6. DreamerV3（Danijar Hafner）—— 模型基 RL 参考实现</h3>
+      <p>在 Minecraft 等复杂环境里"先建世界模型、再在梦里规划"的成熟方案，至今仍是该路线的重要依据。</p>
+
+      <h2>五、最新前沿信息</h2>
+      <p><strong>① 从"生成画面"到"可玩、可干预"的界面</strong><br>Genie 3 把世界模型从"看 demo"推向"当界面用"：你可以实时走进它生成的世界、用动作改变它、还能中途下指令改天气或加角色。世界模型正在变成人与 AI 共同"进入并操作"的虚拟环境。</p>
+      <p><strong>② 几何优先 vs 视频生成：两条路线分野</strong><br>以 World Labs 为代表的"3D 原生"路线，先保证几何与空间一致性，再填充视觉，能导出为 3D 资产、减少视频自回归常见的"形变漂移"；而 Genie/Cosmos 偏"视频预测"。谁更适合机器人、谁更适合内容生产，仍在分头探索。</p>
+      <p><strong>③ 世界模型 = 机器人的"数据引擎"</strong><br>具身智能最缺的是真实交互数据。世界模型能<strong>无限生成训练/评测场景</strong>（石头落水要起涟漪、可交互干预），被业内视为破解"数据荒"的关键。NVIDIA Cosmos、Wayve GAIA 都把"合成数据 + 闭环测试"当成核心卖点。</p>
+      <p><strong>④ "下一个状态预测"（Next State Prediction）的范式之争</strong><br>北京智源研究院将世界模型列为 2026 年十大 AI 趋势中"通往 AGI 的共识方向"，提出从 <strong>Next Token Prediction（预测下一个词）</strong> 转向 <strong>Next State Prediction（预测世界的下一个状态）</strong>：语言模型学文本的统计规律，世界模型学时空的统计规律（光怎么打在物体上、受力后怎么动）。这正是这一轮热潮背后的"思想转向"。</p>
+      <p><strong>⑤ 中国力量集中登场</strong><br>2026 年的世界机器人大会与 WAIC 上，国内一口气涌现出多个世界模型：北京人形机器人创新中心的 <strong>Pelican-Unify</strong>（号称全国首个统一表征具身世界模型）、智元 <strong>Act2Goal</strong>、卡奥斯的工业世界模型、索辰的"世界物理模型"（以高精度物理仿真为底座）、大晓的 <strong>Kairos</strong> 等。政策层面，发改委也在 2026 年 8 月明确表示鼓励世界模型等前沿方向创新。</p>
+      <p><strong>⑥ 局限与"冷静派"声音</strong><br>世界模型还很年轻，几个硬伤要当心：</p>
+      <ul>
+        <li><strong>长时一致性差</strong>：评测基准 WorldBench 显示，预测时域一长，准确率明显下降；Genie 3 目前也只能稳定保持"分钟级"而非"小时级"。</li>
+        <li><strong>"像"不等于"懂"</strong>：生成逼真画面 ≠ 真正掌握物理规则（杯子被推会不会倒、石头落水是否起波澜），视觉语言模型在物理推理测试上仍不乐观。</li>
+        <li><strong>慢且贵</strong>：每轮决策都要"想象多个候选动作的未来 + 逐一评估 + 只执行开头一小段"，运行成本不低，离实时控制还有距离。</li>
+        <li><strong>路线之争未定</strong>：生成式（像素/视频）与非生成式（JEPA）谁更优尚无定论；LeCun 的 AMI Labs 押注后者，Cosmos 3 则用"前向/逆向/联合动力学统一"试图兼得。</li>
+      </ul>
+
+      <h2>小结</h2>
+      <p>世界模型，本质上是给 AI 补上一种"<strong>先想后果、再动手</strong>"的能力——它让机器不再只会对文字做统计，而开始理解"世界是怎么运转的"。从 2018 年"在梦里学开车"的那篇论文，到今天能实时生成可交互世界的 Genie 3、能导出 3D 资产的 World Labs、能当机器人数据引擎的 Cosmos，这条路正从研究想法走向产业基础设施。</p>
+      <p>但要清醒：在相当长一段时间里，世界模型更像是"帮机器人少摔跟头的辅助者"，而不是真实经验的"全能替身"。它最大的价值，或许正是那句被反复引用的话——<strong>"恰逢其时的思想，势不可挡"</strong>，而世界模型，可能正是那个让 AI 从"对话者"走向"行动者"的恰逢其时的思想。</p>
+
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>

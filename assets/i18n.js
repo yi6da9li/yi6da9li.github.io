@@ -17,8 +17,11 @@
       /* ---- 共享骨架 ---- */
       brand_nav: '航运派',
       brand_footer: '航运派',
+      skip_link: '跳转到主内容',
+      nav_menu: '导航菜单',
       nav_about: '关于',
       nav_column: '专栏',
+      nav_lantern: 'AI 拾光阁',
       nav_books: '潮汐漫读',
       nav_tools: '实用工具',
       nav_contact: '联系',
@@ -35,6 +38,7 @@
       back_home: '← 返回首页',
       back_column: '← 返回 · 专栏',
       back_tools: '← 返回 · 实用工具',
+      back_lantern: '← 返回 · AI 拾光阁',
       back_knowledge: '← 返回 · 航运知识库',
       back_insight: '← 返回 · 行业洞察分析',
       back_site: '← 返回 航运派 Trans Pi',
@@ -80,6 +84,37 @@
       tool_fx: '实时汇率换算',
       tool_fx_d: '美元、人民币、欧元、港币、日元等 19 种货币一键互转，汇率来自公开接口的真实市场参考价，输入即出结果、可双向换算与交换',
 
+      /* ---- AI 拾光阁 ---- */
+      lantern_title: 'AI 拾光阁',
+      lantern_subtitle: '一盏灯，照见 AI 的入门之路',
+      lantern_desc: '很多朋友想学 AI，却常常苦恼文章如潮，术语如雾，越看越散。于是有了 AI 拾光阁——不教你一次看尽所有，只把散落的知识，收成几条可走的路：从概念到工具，从提问到取舍，一程一程，陪你走。先拾一束光，便是出发。',
+      lantern_glossary_title: 'AI 术语表 · 中英对照',
+      lantern_glossary_desc: '覆盖基础概念、大模型、提示工程到应用落地，中英双语释义，支持实时搜索与 A–Z 字母索引，随时查词不迷路。',
+      lantern_glossary_go: '查看 AI 术语表 →',
+      lantern_art1_title: 'AI 幻觉：机器也会「一本正经地胡说」',
+      lantern_art1_desc: '为什么 AI 会编造看似合理的错误？如何识别与防范，学会和它共存。',
+      lantern_art2_title: 'AI 版权风险：谁拥有机器写出来的东西？',
+      lantern_art2_desc: '训练数据侵权、生成内容权属与「风格」边界，全球法规怎么看。',
+      lantern_art3_title: 'AI 隐私边界：便利的尽头是数据吗？',
+      lantern_art3_desc: '输入泄露、训练反推、提示注入三类风险，个人与企业如何守住边界。',
+      lantern_art4_title: '什么是世界模型：AI 心里的"小世界"',
+      lantern_art4_desc: '从"在梦里学开车"到 Genie、Cosmos、World Labs，看 AI 如何认识并预演物理世界。',
+      lantern_art5_title: '第一次接入 API：写给普通人的困惑地图',
+      lantern_art5_desc: '从申请密钥到把 Kimi 接入 WorkBuddy，全程不写代码，陪你走完第一次接入的路。',
+      lantern_art6_title: '国内外主要大模型：一张地图，认识群星',
+      lantern_art6_desc: 'GPT、Claude、Kimi、DeepSeek……不谈跑分，陪你认一认这片星空，看清谁是谁、谁擅长什么。',
+      lantern_art7_title: '什么是 DeepSeek Harness：给大模型套上「马具」',
+      lantern_art7_desc: '它不是模型，是让模型干活的底座。一切皆插件、全程留痕，附官方安全提醒。',
+      lantern_art_go: '阅读全文 →',
+      lantern_c1: '先懂它是什么',
+      lantern_c1_d: '不写代码也能读懂：大模型究竟在做什么、擅长什么、又会在哪儿一本正经地说错。先把地基打稳，再谈用法。',
+      lantern_c2: '再学会怎么用',
+      lantern_c2_d: '从日常最省力的场景切入——写邮件、读长文、整理表格、查资料，一步步跟着做，用完就能上手。',
+      lantern_c3: '关键在怎么问',
+      lantern_c3_d: '同一件事，问法不同结果天差地别。这里整理可复用的提问结构与提示词模板，也讲怎么辨别答案的真假。',
+      lantern_c4: '最后想清去向',
+      lantern_c4_d: 'AI 会改变什么、又不会改变什么；哪些能力值得长期投入，哪些只是阶段性热闹。留一点时间，把判断也学会。',
+
       /* ---- 潮汐漫读 ---- */
       books_title: '潮汐漫读',
       books_subtitle: '随潮汐展卷，于书页远航',
@@ -110,6 +145,39 @@
       /* ---- 列表页 ---- */
       knowledge_title: '航运知识库',
       knowledge_desc: '系统性梳理航运物流知识框架，打造可复用的方法论与最佳实践。每一篇文章都是一次知识的沉淀，每一次阅读都是一次新的探索。',
+      title_ctpat: 'CTPAT 持牌报关行名单 · 航运派 Trans Pi',
+      ctpat_h1: 'CTPAT 持牌报关行名单',
+      ctpat_sub: '美国海关 CBP「海关—商贸反恐伙伴计划」（CTPAT）已通过验证的报关行（Customs Broker）公开名录，含备案代码、公司名、所在城市、州与联系电话。支持按公司名 / 城市 / 备案代码实时搜索，并可按州筛选。',
+      ctpat_ph: '搜索公司名 / 城市 / Filer Code / 电话',
+      ctpat_count: '家',
+      ctpat_th_filer: '备案代码',
+      ctpat_th_name: '公司名称',
+      ctpat_th_city: '城市',
+      ctpat_th_state: '州',
+      ctpat_th_phone: '电话',
+      ctpat_empty: '没有匹配的报关行，换个关键词试试。',
+      ctpat_note: '本页内容最近更新于：<b>2026-11-25</b>，数据源于 CBP 官网公开信息。最新名单请以 CBP 官网公布为准。',
+      title_portdir: '全球港口中英文名称名录 · 航运派 Trans Pi',
+      portdir_h1: '全球港口中英文名称名录',
+      portdir_sub: '依据劳氏日报（Lloyd’s List）《One Hundred Container Ports 2026》及港口圈 2025 年全球百大集装箱港口榜单整理，收录全球 102 个主要海运集装箱港口的中文名与英文名，按九大区域分组。榜单中的「西北海港联盟」按成员拆分为西雅图港与塔科马港。仅列港口本体，不按吞吐量排名，支持中英文实时搜索与区域筛选。',
+      portdir_ph: '搜索港口中文名 / 英文名 / 国家地区',
+      portdir_count: '个港口',
+      portdir_region_all: '全部区域',
+      portdir_rg_ea: '东亚',
+      portdir_rg_sea: '东南亚',
+      portdir_rg_sa: '南亚',
+      portdir_rg_me: '中东',
+      portdir_rg_eu: '欧洲',
+      portdir_rg_af: '非洲',
+      portdir_rg_na: '北美',
+      portdir_rg_sam: '南美',
+      portdir_rg_oc: '大洋洲',
+      portdir_th_zh: '中文名称',
+      portdir_th_en: '英文名称',
+      portdir_th_country: '国家/地区',
+      portdir_th_region: '所在区域',
+      portdir_empty: '没有匹配的港口，换个关键词试试。',
+      portdir_note: '本页内容最近更新于：<b>2026-11-25</b>。港口范围依据上述 2025 年吞吐量榜单整理，中文名为行业通用译名，英文名为港口通用英文名称。港口名称与统计口径可能随官方调整变化，请以 Lloyd’s List 及各港口官方发布为准。',
       insight_title: '行业洞察分析',
       insight_desc: '追踪运价波动、港口动态与政策变化，提供具有前瞻性的市场解读。每周一期美加线港口汇总，给你最即时的行业脉搏。',
 
@@ -134,6 +202,9 @@
       toolsub_fx: '航运报价、海运费结算与跨境付款常用的多币种一键互转。汇率来自 exchangerate-api.com 公开接口（以美元为基准，每日更新真实市场参考价），输入任意一侧金额，另一侧实时得出结果，支持双向换算与一键交换。',
       toolh_glossary: '航运术语表 · 中英对照',
       toolsub_glossary: '支持中英文实时搜索，可通过下方字母索引快速定位术语。输入英文缩写、中文名称或释义关键词即可实时筛选。',
+      toolh_aiglossary: 'AI 术语表 · 中英对照',
+      toolsub_aiglossary: '常用人工智能术语中英对照与通俗解释，支持中英文实时搜索，可经下方字母索引快速定位。输入英文缩写、中文名称或释义关键词即可实时筛选。',
+      title_aiglossary: 'AI 术语表 · 中英对照 · 航运派 Trans Pi',
       toolh_quote: '货代报价单生成器',
 
       /* ---- 文档标题 ---- */
@@ -156,8 +227,11 @@
       /* ---- Shared chrome ---- */
       brand_nav: 'Trans Pi',
       brand_footer: 'Trans Pi',
+      skip_link: 'Skip to main content',
+      nav_menu: 'Navigation menu',
       nav_about: 'About',
       nav_column: 'Columns',
+      nav_lantern: 'The AI Lantern',
       nav_books: 'Tide Reads',
       nav_tools: 'Toolkit',
       nav_contact: 'Contact',
@@ -174,6 +248,7 @@
       back_home: '← Back to Home',
       back_column: '← Back · Columns',
       back_tools: '← Back · Toolkit',
+      back_lantern: '← Back · The AI Lantern',
       back_knowledge: '← Back · Knowledge Base',
       back_insight: '← Back · Industry Insights',
       back_site: '← Back to Trans Pi',
@@ -219,6 +294,37 @@
       tool_fx: 'Live FX Converter',
       tool_fx_d: 'Convert 19 currencies — USD, CNY, EUR, HKD, JPY and more — at live market reference rates',
 
+      /* ---- AI Lantern ---- */
+      lantern_title: 'The AI Lantern',
+      lantern_subtitle: 'A lamp to light the way into AI.',
+      lantern_desc: 'Many friends want to learn AI, yet despair as articles surge like tides and jargon settles like fog — the more they read, the more it scatters. So came The AI Lantern: not to show you everything at once, but to gather the scattered knowledge into a few walkable paths — from concepts to tools, from questions to choices, walking with you, stretch by stretch. Pick up one beam of light, and that is your departure.',
+      lantern_glossary_title: 'AI Glossary · CN–EN',
+      lantern_glossary_desc: 'From core concepts and large models to prompt engineering and real-world use — bilingual definitions, live search, and an A–Z index. Look anything up without getting lost.',
+      lantern_glossary_go: 'Open the AI Glossary →',
+      lantern_art1_title: 'AI Hallucination: when the machine lies with a straight face',
+      lantern_art1_desc: 'Why AI fabricates plausible errors, and how to spot and guard against them.',
+      lantern_art2_title: 'AI Copyright: who owns what the machine makes?',
+      lantern_art2_desc: 'Training-data infringement, ownership of generated content, and the "style" line — what global rules say.',
+      lantern_art3_title: 'AI Privacy: does convenience end at your data?',
+      lantern_art3_desc: 'Three risks — input leakage, training extraction, prompt injection — and how to draw the line.',
+      lantern_art4_title: 'What is a World Model: the "little world" inside AI',
+      lantern_art4_desc: 'From "learning to drive in a dream" to Genie, Cosmos, and World Labs — how AI learns to understand and simulate the physical world.',
+      lantern_art5_title: 'Your First API: a map of questions for beginners',
+      lantern_art5_desc: 'From getting a key to plugging Kimi into WorkBuddy — no code, just a guided first walk-through.',
+      lantern_art6_title: "The World's Major LLMs: a map to the constellations",
+      lantern_art6_desc: 'GPT, Claude, Kimi, DeepSeek... no benchmark chasing — just get to know the landscape: who is who, and what each does best.',
+      lantern_art7_title: 'What Is DeepSeek Harness: putting a harness on the model',
+      lantern_art7_desc: 'Not a model, but the base that lets it work: everything is a plugin, every step is logged, with the official safety notice.',
+      lantern_art_go: 'Read more →',
+      lantern_c1: 'Understand what it is',
+      lantern_c1_d: 'Plain-language basics: what a large model actually does, what it is good at, and where it confidently gets things wrong. Steady ground first, usage second.',
+      lantern_c2: 'Learn how to use it',
+      lantern_c2_d: 'Start from the everyday chores that save the most time — drafting emails, reading long documents, tidying spreadsheets, digging up references — and follow along step by step.',
+      lantern_c3: 'The key is how you ask',
+      lantern_c3_d: 'The same task can yield wildly different answers depending on how it is framed. Here are reusable question structures and prompt templates, plus how to tell a sound answer from a shaky one.',
+      lantern_c4: 'Then think about where it leads',
+      lantern_c4_d: 'What AI will change, and what it will not; which skills are worth long-term investment, and which are only a passing fad. Take a moment, and learn to judge as well.',
+
       /* ---- Tide Reading ---- */
       books_title: 'Tide Reads',
       books_subtitle: 'Read with the tide, sail through pages.',
@@ -249,6 +355,143 @@
       /* ---- List pages ---- */
       knowledge_title: 'Knowledge Base',
       knowledge_desc: 'A systematic framework of shipping & logistics knowledge, with reusable methods and best practices. Every article is a deposit; every read, a new exploration.',
+      title_ctpat: 'CTPAT Certified Brokers List | Trans Pi',
+      ctpat_h1: 'CTPAT Certified Customs Brokers',
+      ctpat_sub: 'Public directory of customs brokers validated under U.S. CBP\'s Customs-Trade Partnership Against Terrorism (CTPAT) program, with filer code, company, city, state and phone. Search in real time by company / city / filer code and filter by state.',
+      ctpat_ph: 'Search company / city / Filer Code / phone',
+      ctpat_count: 'brokers',
+      ctpat_th_filer: 'Filer Code',
+      ctpat_th_name: 'Company',
+      ctpat_th_city: 'City',
+      ctpat_th_state: 'State',
+      ctpat_th_phone: 'Phone',
+      ctpat_empty: 'No matching brokers. Try another keyword.',
+      ctpat_note: 'Last updated: <b>2026-11-25</b>. Data sourced from public information on the CBP website. Always refer to CBP\'s official site for the latest list.',
+      title_portdir: 'World Port Names (CN–EN) | Trans Pi',
+      portdir_h1: 'World Port Names: Chinese & English',
+      portdir_sub: 'Based on Lloyd’s List One Hundred Container Ports 2026 and the 2025 Top 100 Container Ports list by Port Circle (港口圈), this directory covers 102 major seaports handling container ships worldwide, with Chinese and English names, grouped into nine regions. The Northwest Seaport Alliance is split into the Port of Seattle and the Port of Tacoma. No throughput ranking is shown — search in either language and filter by region.',
+      portdir_ph: 'Search port name (CN / EN) or country',
+      portdir_count: 'ports',
+      portdir_region_all: 'All regions',
+      portdir_rg_ea: 'East Asia',
+      portdir_rg_sea: 'Southeast Asia',
+      portdir_rg_sa: 'South Asia',
+      portdir_rg_me: 'Middle East',
+      portdir_rg_eu: 'Europe',
+      portdir_rg_af: 'Africa',
+      portdir_rg_na: 'North America',
+      portdir_rg_sam: 'South America',
+      portdir_rg_oc: 'Oceania',
+      portdir_th_zh: 'Chinese name',
+      portdir_th_en: 'English name',
+      portdir_th_country: 'Country / territory',
+      portdir_th_region: 'Region',
+      portdir_empty: 'No matching ports. Try another keyword.',
+      portdir_note: 'Last updated: <b>2026-11-25</b>. Port scope follows the above 2025 throughput list; Chinese names follow common industry usage and English names are the ports’ standard English names. Port names and statistical scope may change; always refer to Lloyd’s List and the respective ports.',
+      /* 国家/地区中译英（英文模式表格用） */
+      portdir_c_中国: 'China',
+      portdir_c_中国香港: 'Hong Kong, China',
+      portdir_c_中国台湾: 'Taiwan, China',
+      portdir_c_韩国: 'South Korea',
+      portdir_c_日本: 'Japan',
+      portdir_c_新加坡: 'Singapore',
+      portdir_c_马来西亚: 'Malaysia',
+      portdir_c_泰国: 'Thailand',
+      portdir_c_印度尼西亚: 'Indonesia',
+      portdir_c_越南: 'Vietnam',
+      portdir_c_菲律宾: 'Philippines',
+      portdir_c_缅甸: 'Myanmar',
+      portdir_c_斯里兰卡: 'Sri Lanka',
+      portdir_c_印度: 'India',
+      portdir_c_巴基斯坦: 'Pakistan',
+      portdir_c_孟加拉国: 'Bangladesh',
+      portdir_c_阿联酋: 'UAE',
+      portdir_c_摩洛哥: 'Morocco',
+      portdir_c_沙特阿拉伯: 'Saudi Arabia',
+      portdir_c_伊朗: 'Iran',
+      portdir_c_阿曼: 'Oman',
+      portdir_c_卡塔尔: 'Qatar',
+      portdir_c_约旦: 'Jordan',
+      portdir_c_荷兰: 'Netherlands',
+      portdir_c_比利时: 'Belgium',
+      portdir_c_德国: 'Germany',
+      portdir_c_英国: 'United Kingdom',
+      portdir_c_西班牙: 'Spain',
+      portdir_c_希腊: 'Greece',
+      portdir_c_法国: 'France',
+      portdir_c_意大利: 'Italy',
+      portdir_c_波兰: 'Poland',
+      portdir_c_瑞典: 'Sweden',
+      portdir_c_罗马尼亚: 'Romania',
+      portdir_c_俄罗斯: 'Russia',
+      portdir_c_葡萄牙: 'Portugal',
+      portdir_c_挪威: 'Norway',
+      portdir_c_南非: 'South Africa',
+      portdir_c_埃及: 'Egypt',
+      portdir_c_尼日利亚: 'Nigeria',
+      portdir_c_科特迪瓦: "Côte d'Ivoire",
+      portdir_c_肯尼亚: 'Kenya',
+      portdir_c_安哥拉: 'Angola',
+      portdir_c_坦桑尼亚: 'Tanzania',
+      portdir_c_美国: 'United States',
+      portdir_c_加拿大: 'Canada',
+      portdir_c_巴西: 'Brazil',
+      portdir_c_秘鲁: 'Peru',
+      portdir_c_巴拿马: 'Panama',
+      portdir_c_墨西哥: 'Mexico',
+      portdir_c_阿根廷: 'Argentina',
+      portdir_c_智利: 'Chile',
+      portdir_c_厄瓜多尔: 'Ecuador',
+      portdir_c_哥伦比亚: 'Colombia',
+      portdir_c_澳大利亚: 'Australia',
+      portdir_c_新西兰: 'New Zealand',
+      portdir_c_中国澳门: 'Macao, China',
+      portdir_c_丹麦: 'Denmark',
+      portdir_c_乌拉圭: 'Uruguay',
+      portdir_c_以色列: 'Israel',
+      portdir_c_佛得角: 'Cabo Verde',
+      portdir_c_保加利亚: 'Bulgaria',
+      portdir_c_冈比亚: 'Gambia',
+      portdir_c_冰岛: 'Iceland',
+      portdir_c_几内亚: 'Guinea',
+      portdir_c_刚果: 'Congo',
+      portdir_c_加纳: 'Ghana',
+      portdir_c_吉布提: 'Djibouti',
+      portdir_c_喀麦隆: 'Cameroon',
+      portdir_c_基里巴斯: 'Kiribati',
+      portdir_c_塞内加尔: 'Senegal',
+      portdir_c_塞拉利昂: 'Sierra Leone',
+      portdir_c_塞浦路斯: 'Cyprus',
+      portdir_c_多哥: 'Togo',
+      portdir_c_巴哈马: 'Bahamas',
+      portdir_c_巴巴多斯: 'Barbados',
+      portdir_c_巴布亚新几内亚: 'Papua New Guinea',
+      portdir_c_库克群岛: 'Cook Islands',
+      portdir_c_开曼群岛: 'Cayman Islands',
+      portdir_c_所罗门群岛: 'Solomon Islands',
+      portdir_c_拉脱维亚: 'Latvia',
+      portdir_c_文莱: 'Brunei',
+      portdir_c_斐济: 'Fiji',
+      portdir_c_毛里求斯: 'Mauritius',
+      portdir_c_汤加: 'Tonga',
+      portdir_c_洪都拉斯: 'Honduras',
+      portdir_c_爱尔兰: 'Ireland',
+      portdir_c_牙买加: 'Jamaica',
+      portdir_c_特立尼达和多巴哥: 'Trinidad and Tobago',
+      portdir_c_直布罗陀: 'Gibraltar',
+      portdir_c_索马里: 'Somalia',
+      portdir_c_纳米比亚: 'Namibia',
+      portdir_c_芬兰: 'Finland',
+      portdir_c_萨摩亚: 'Samoa',
+      portdir_c_贝宁: 'Benin',
+      portdir_c_阿塞拜疆: 'Azerbaijan',
+      portdir_c_阿尔巴尼亚: 'Albania',
+      portdir_c_阿鲁巴: 'Aruba',
+      portdir_c_马尔代夫: 'Maldives',
+      portdir_c_马绍尔群岛: 'Marshall Islands',
+      portdir_c_马耳他: 'Malta',
+      portdir_c_土耳其: 'Türkiye',
+      portdir_c_黎巴嫩: 'Lebanon',
       insight_title: 'Industry Insights',
       insight_desc: 'Tracking freight rates, port dynamics and policy shifts, with forward-looking market reads. A weekly North America port roundup keeps you on the industry\'s pulse.',
 
@@ -273,6 +516,9 @@
       toolsub_fx: 'Multi-currency conversion for freight quotes, ocean freight settlement and cross-border payments. Rates come from the public exchangerate-api.com feed (USD-based, updated daily with real market reference rates). Type on either side and the other updates instantly, with one-click swap.',
       toolh_glossary: 'Shipping Glossary (CN–EN)',
       toolsub_glossary: 'Search in Chinese or English, or jump straight to a term via the letter index below.',
+      toolh_aiglossary: 'AI Glossary (CN–EN)',
+      toolsub_aiglossary: 'A quick bilingual reference of common AI terms with plain-language definitions. Search in Chinese or English, or jump to a term via the letter index below.',
+      title_aiglossary: 'AI Glossary (CN–EN) · Trans Pi',
       toolh_quote: 'Freight Quotation Builder',
 
       /* ---- Document titles ---- */
@@ -402,11 +648,12 @@
 
   function apply(lang) {
     var dict = DICT[lang] || DICT.zh;
-    var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-title]');
+    var nodes = document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-title],[data-i18n-ph]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       var isTitle = el.hasAttribute('data-i18n-title');
-      var key = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html') || el.getAttribute('data-i18n-title');
+      var isPh = el.hasAttribute('data-i18n-ph');
+      var key = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html') || el.getAttribute('data-i18n-title') || el.getAttribute('data-i18n-ph');
       if (!key) continue;
 
       /* 首次运行：快照原始中文，便于切回中文时精确还原 */
@@ -414,18 +661,21 @@
         el.setAttribute('data-i18n-snap', '1');
         el.setAttribute('data-i18n-orig-html', el.innerHTML);
         el.setAttribute('data-i18n-orig-text', el.textContent);
+        el.setAttribute('data-i18n-orig-ph', el.getAttribute('placeholder') || '');
       }
 
       var useHtml = el.hasAttribute('data-i18n-html');
       var value;
       if (lang === 'zh') {
-        value = useHtml ? el.getAttribute('data-i18n-orig-html') : el.getAttribute('data-i18n-orig-text');
+        if (isPh) value = el.getAttribute('data-i18n-orig-ph');
+        else value = useHtml ? el.getAttribute('data-i18n-orig-html') : el.getAttribute('data-i18n-orig-text');
       } else {
         value = dict[key];
         if (value == null) continue; /* 未翻译则保持中文 */
       }
       if (value == null) continue;
 
+      if (isPh) { el.setAttribute('placeholder', value); continue; }
       if (isTitle) { document.title = value; continue; }
       if (useHtml) { el.innerHTML = value; } else { el.textContent = value; }
     }
@@ -437,6 +687,12 @@
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    /* 移动端菜单按钮的无障碍名称 */
+    var menuBtn = document.getElementById('navToggle');
+    if (menuBtn && dict.nav_menu) {
+      menuBtn.setAttribute('aria-label', dict.nav_menu);
     }
 
     document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
@@ -459,6 +715,31 @@
       ev.preventDefault();
       setLang(btn.getAttribute('data-lang'));
     });
+
+    /* 移动端菜单：button + aria-expanded 开合；点链接/外部/Esc 自动收起 */
+    (function setupNavMenu() {
+      var toggle = document.getElementById('navToggle');
+      var menu = document.getElementById('navLinks');
+      if (!toggle || !menu) return;
+      function setOpen(open) { toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      toggle.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      menu.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('a')) setOpen(false);
+      });
+      document.addEventListener('click', function (ev) {
+        if (toggle.getAttribute('aria-expanded') === 'true' &&
+            ev.target && !toggle.contains(ev.target) && !menu.contains(ev.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false); toggle.focus();
+        }
+      });
+    })();
+
     apply(getLang());
   }
 

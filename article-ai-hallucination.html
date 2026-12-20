@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>AI 幻觉：当机器开始「一本正经地胡说」 | 航运派</title>
+  <meta name="description" content="航运派 AI 拾光阁科普，解析大模型幻觉的成因，说明机器为何会一本正经地编造细节，并给出让 AI 出初稿、人类把最后一关的协作方法，附可操作的核对清单与提示词技巧。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ai-hallucination.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=port-w43-article-20261018" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <span class="eyebrow">AI 拾光阁</span>
+      <h1 class="article-title">AI 幻觉：当机器开始「一本正经地胡说」</h1>
+      <div class="article-meta">航运派威廉 · 2026-10-05 · 阅读约 6 分钟</div>
+      <p class="article-lede">大模型按概率逐字预测，会编造看似合理的细节——这不是撒谎，而是它的出厂设定。学会和它共存：让 AI 出初稿，让人类把最后一关。</p>
+
+      <h2>一、什么是 AI 幻觉</h2>
+      <p>你有没有遇到过这样的场景：让 AI 帮你查一个法律条文，它洋洋洒洒给出"《某某法》第 37 条"，你信以为真拿去用，结果一查——根本没有这条；或者让 AI 推荐论文，它列出几篇"看起来很权威"的文献，作者、期刊、年份一应俱全，可去数据库一搜，全是编造的。</p>
+      <p>这就是 <strong>AI 幻觉（AI Hallucination）</strong>：大模型在生成内容时，输出与事实不符、但表面却流畅自信、像真的一样的错误信息。</p>
+      <p>关键要厘清一点：幻觉不是"撒谎"。人会撒谎，是因为知道自己说的不是真的、却故意骗你；而 AI 没有"真假"的概念——它只是在根据概率，一个字一个字地"猜"下一个最可能出现的词。当训练数据里没有准确答案、或问题本身模糊时，它就会用高概率的"像那么回事"的内容填上空缺。它自己并不知道自己"编"了。</p>
+
+      <h2>二、为什么会产生幻觉</h2>
+      <p>大模型本质上是<strong>概率生成器</strong>，不是知识库。它的核心机制是"预测下一个 token（字/词）"，而非"检索事实"。这带来几个天然隐患：</p>
+      <ul>
+        <li><strong>知识有缺口</strong>：训练数据截止于某个时间点，之后的事它不知道；冷门、小语种、专业领域的数据本就稀少。</li>
+        <li><strong>模式重于事实</strong>：模型更擅长模仿"答案长什么样"，而不是保证内容为真。比如"引用格式"它学得很像，里面的内容却可能是拼凑的。</li>
+        <li><strong>迎合式回答</strong>：当被追问、被否定时，模型倾向于"顺着你说"或"补一个听起来合理的答案"，而不是承认"我不知道"。</li>
+        <li><strong>检索 ≠ 理解</strong>：即使接了联网搜索（RAG），模型也可能搜到无关网页，却把片段硬拼成结论，甚至"脑补"出网页里没有的细节。</li>
+      </ul>
+      <p>一句话：<strong>幻觉是大模型的"出厂设定"，不是偶发 bug</strong>。任何生成式 AI 都可能产生幻觉，区别只在频率和严重程度。</p>
+
+      <h2>三、真实代价有多大</h2>
+      <p>幻觉不是"小瑕疵"，在严肃场景里会闯大祸：</p>
+      <ul>
+        <li><strong>法律界</strong>：2023 年，美国两位律师用 ChatGPT 写诉状，引用了 6 个完全虚构的判例，被法官处罚。类似事件在多国反复出现。</li>
+        <li><strong>医疗健康</strong>：让 AI 给用药建议、解读报告，若它"编"出不存在的禁忌或剂量，可能危及生命。</li>
+        <li><strong>科研与学术</strong>：用 AI 生成参考文献、实验数据，伪造内容一旦发表，就是学术不端。</li>
+        <li><strong>日常决策</strong>：行程、价格、政策解读出错，轻则误事，重则破财。</li>
+      </ul>
+
+      <h2>四、怎么识别和防范</h2>
+      <p><strong>对使用者（你我）：</strong></p>
+      <ol>
+        <li><strong>把 AI 当"草稿助手"，不当"权威来源"</strong>。凡涉及事实、法律依据、医疗、金钱，务必二次核实。</li>
+        <li><strong>关键结论要溯源</strong>。要求它给出出处，并亲自去原文核对——注意它给的链接也可能假。</li>
+        <li><strong>警惕"过于肯定"的答案</strong>。真正靠谱的回答常会写"据我所知""建议核实"；全无保留、信手拈来反而要小心。</li>
+        <li><strong>复杂任务分步验证</strong>。别一次要一个长篇结论，拆成小问题逐个确认。</li>
+        <li><strong>用"追问 + 反证"逼出不确定</strong>。比如问"这个结论有反例吗""你确定数据来源吗"，模型往往会露出破绽。</li>
+      </ol>
+      <p><strong>对开发者 / 企业：</strong></p>
+      <ul>
+        <li>接检索增强（RAG）并标注引用来源；</li>
+        <li>对高风险场景加"拒答 / 存疑"机制，不让模型硬答；</li>
+        <li>输出关键事实做一致性校验；</li>
+        <li>建立人工复核闭环，尤其医疗、法律、金融。</li>
+      </ul>
+
+      <h2>五、一句话记住</h2>
+      <blockquote>AI 会说话，不代表 AI 说的是真的。把"核实"变成习惯，幻觉就伤不到你。</blockquote>
+      <p>与其恐惧幻觉，不如学会和它共存：<strong>让 AI 出初稿，让人类把最后一关。</strong> 这才是当下最稳妥的用法。</p>
+
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>

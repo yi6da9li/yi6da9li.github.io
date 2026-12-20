@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>美国报关行的 CTPAT certified 资格到底怎么验 | 航运派 · Trans Pi</title>
+  <meta name="description" content="航运派实操指南，讲清报关行自称已认证时如何核验，对比官网只公布已验证名单的现状，给出会员用状态验证接口持续监控、非会员靠四类文件核实的路径，附英文索证邮件模板。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ctpat-certified-verify.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=imo-article-20261001" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="article-knowledge-list.html" data-i18n="back_knowledge">← 返回 · 航运知识库</a>
+      <span class="eyebrow" data-i18n="eyebrow_knowledge">航运知识库</span>
+      <h1 class="article-title">美国报关行的 CTPAT certified 资格到底怎么验</h1>
+      <div class="article-meta">航运派威廉 · 2026-12-14 · 航运知识库</div>
+      <p class="article-lede">传递资讯，更传递价值。大家好，我是航运派威廉。当地时间 12 月 11 日，CBP 发布 CSMS # 70652318，临时放宽报关行 CTPAT 资质要求，并设立 4 个月「仅警告、不拒单」的分阶段执法期。Certified 报关行在过渡期内也可以临时代申报——这看似是个利好的缓冲，但一个很现实的问题随之而来：CBP 官网只公布了一份 CTPAT Validated Brokers 名单，Certified 名单没有。报关行说「我是 CTPAT certified」，你在官网上是查不到的。这句话到底信不信、怎么验？</p>
+
+      <h2>如果你是 CTPAT 会员：用 SVI 把对方挂进持续监控</h2>
+      <p>这是最省事、也最可靠的一条路。前提是你自己具备 CTPAT 会员身份，就能登录 CTPAT 门户（Portal 3.0），用 SVI 机制持续盯着合作报关行的资格状态——不是查一次就完事，而是系统替你一直盯着。</p>
+      <p>需要说明的是，目前基本中国企业在美公司、且属于外国 IOR 的，大多受限于 CTPAT 申请规则而不具备 CTPAT 资格，这条路暂时走不通。符合条件的企业可按四步操作。</p>
+      <ul>
+        <li><strong>第一步，向报关行索要 SVI 号码。</strong>SVI 即 CTPAT Status Verification Interface，状态验证接口令牌。直接开口要，但凡具备 CTPAT 资格的报关行，肯定会毫不犹豫提供。</li>
+        <li><strong>第二步，登录 CTPAT Portal 3.0。</strong>通过 Login.gov 登录，地址是 <code>trade.cbp.dhs.gov/ctpat/ctpat-portal-ui</code>。</li>
+        <li><strong>第三步，输入 SVI 号码，加入监控。</strong>进入 Status Verification（状态验证）板块，输入对方的 SVI 令牌，把这家报关行添加为你的监控业务合作伙伴。</li>
+        <li><strong>第四步，确认状态。</strong>门户会显示对方当前是 Certified（已认证），还是 Certified and Validated（已认证并通过验证）。这两个状态正好对应 12.11 公告里的两级资格；一旦资格失效或被暂停，系统会自动通知你。</li>
+      </ul>
+      <blockquote>这一步比一张截图重要得多。资格不是贴上去就一劳永逸的，它会失效、会被暂停。能进门户，就别只看邮件。</blockquote>
+
+      <h2>如果你不是 CTPAT 会员：靠四样文件把状态说清楚</h2>
+      <p>没有 CTPAT 会员身份，就访问不了 SVI 数据库；官网又查不到 Certified 名单。这时候核验的抓手，全部落在对方给的文件上。</p>
+      <ul>
+        <li><strong>第一样，CTPAT 认证信或证书。</strong>拿到认证的报关行，会在自己的 CTPAT 门户账户里收到 CBP 发出的正式确认通知，可以下载成 PDF 发给客户。</li>
+        <li><strong>第二样，带日期的门户截图。</strong>让对方提供门户仪表盘的截图，显示 Certified / Validated 状态和账户 ID，并且要带上日期。敏感的内部信息可以打码，但状态和日期不能含糊。过渡期里，这张截图是判断「他到底是 Certified 还是 Validated」的直接证据。</li>
+        <li><strong>第三样，SVI 号码。</strong>就算你自己查不了，正规的 CTPAT 报关行在收到请求后也会马上把 SVI 号码给你。这本身就是一块试金石：支支吾吾、迟迟不给的，值得多问一句。</li>
+        <li><strong>第四样，单独核实 CBP 报关行执照。</strong>CTPAT 资格和报关行执照是两码事，别混为一谈。务必另外通过 CBP 公开的 <em>Permitted Customs Brokers Listing</em> 确认对方是有效的、在册的持证报关行，尤其是 code、地址等要核对仔细。</li>
+      </ul>
+      <p>补充一句：如果报关行声称自己是 Validated，可以先去 CBP 官网那份 CTPAT Validated Brokers 名单里比对一下，对得上就省心了。</p>
+      <p>这四样摆在一起看，道理其实很朴素：认证信和截图都有时效性，拿到手要核对日期和有效期，然后归档。如果只是收一份 PDF 就当万事大吉，风险其实还压在你自己身上。</p>
+      <p>在之前那篇《从 CBP 的 2026 TCSS 峰会看美国海关的未来风向标》里，威廉提到过一个判断：CTPAT 正在从「自愿」变成「事实上的必要」。当时还说是从会议里拼出来的猜测；几个月过去，12.11 这份公告已经把这句话往现实里推了一大步。</p>
+
+      <h2>简单介绍一下 CTPAT Portal 3.0</h2>
+      <p>2024 年 1 月 26 日，CTPAT 与贸易合规（TC）门户 3.0 正式上线，新地址是 <code>trade.cbp.dhs.gov/ctpat/ctpat-portal-ui</code>，每个用户都需要新建一个 Login.gov 账户。</p>
+      <ul>
+        <li>原有公司数据会自动迁移，账户历史、信息、报告、文档都在里面，不需要自己手动下载备份。</li>
+        <li>验证报告格式改了版：旧报告仍以 PDF 形式保存在账户库，3.0 新生成的报告用全新设计。</li>
+        <li>同一个贸易组织下拥有多个安全模型的账户会被拆分，回到 Portal 1.0 时代的「单一 CTPAT 账户」模式；账户信息和登录不受影响，多账户用户可在登录后选择要访问哪一个。</li>
+        <li>碰到门户报错或需要数据修复，直接找 CBP 技术服务台：邮箱 <code>cbp.technology.service.desk@cbp.dhs.gov</code>，电话 800-927-8729。</li>
+      </ul>
+
+      <h2>附一封可以直接抄的英文邮件</h2>
+      <p>开不了口没关系，话术给你准备好了。礼貌、简洁、直接，把该要的证明一次说清。</p>
+      <pre><code>To: [Recipient]
+
+Subject: Request for CTPAT Certification Documentation and SVI Details
+
+Hello [Broker Name / Team],
+
+As part of our trade compliance records, could you please share confirmation of your current CTPAT certification status?
+
+Specifically, please provide:
+
+- A copy of your current CTPAT Certification Letter or dated portal status screenshot
+- Confirmation of whether your firm is currently Certified or Validated as a customs broker
+- Your SVI details (or your legal company name as listed in the CTPAT Portal so we can connect via the Status Verification Interface)
+
+Thank you for your help, and please let me know if you need anything from our side.
+
+Best regards,
+
+[Your Name]</code></pre>
+
+      <h2>小小总结一下</h2>
+      <p>能进门户的，把对方挂进监控，让系统替你盯着状态变化；进不了门户的，把认证信、带日期截图、SVI 号码、报关行执照这四样攒齐，建档留存，定期复核。</p>
+      <blockquote>过渡期放宽的是资质门槛，不变的是你自己的举证责任——证明对方「现在」合规，而不是「曾经」合规。</blockquote>
+
+      <p>今天的分享就到这里，航运派威廉为大家带来最新、最快的航运信息以及货代实操。大伙儿有什么想看的内容，也可以在文章下评论区留言。</p>
+      <p><strong>观市场热点，学实操干货，知行业风向，就看航运派。</strong></p>
+
+      <div class="related">
+        <div class="related-title">看了今天的文章，你可能还会喜欢</div>
+        <a class="related-card" href="article-cbp-csms-70652318.html">
+          <span class="related-cat">航运知识库</span>
+          <span class="related-name">深度解读｜美国海关发布 CSMS # 70652318：外国进口商（Foreign IOR）新规迎来执行过渡期</span>
+        </a>
+        <a class="related-card" href="article-ctpat-terms.html">
+          <span class="related-cat">航运知识库</span>
+          <span class="related-name">Permitted Customs Broker、CTPAT certified、validated、AEO、MRA：五个词，一次讲清</span>
+        </a>
+        <a class="related-card" href="article-ctpat-brokers.html">
+          <span class="related-cat">航运知识库</span>
+          <span class="related-name">CTPAT 持牌报关行名单（663 条）</span>
+        </a>
+        <a class="related-card" href="article-knowledge-list.html">
+          <span class="related-cat">航运知识库</span>
+          <span class="related-name">返回航运知识库列表</span>
+        </a>
+      </div>
+
+      <div class="disclaimer">
+        本公众号专注全球航运、货代物流、全链路供应链资讯分享、同行交流。多数内容来自公开行业资讯、市场统计数据与产业实时动态，仅代表作者个人行业见解，不提供任何投资、交易及商业决策参考。国际贸易、航运行情、全球供应链变化极大，相关分析观点具备时效性与片面性，建议读者结合自身需求独立甄别，警惕各类市场风险。账号内容仅限行业学习交流，不开展互联网新闻采编发布业务。
+      </div>
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>

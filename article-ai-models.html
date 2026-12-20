@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>当前国内外主要大模型：一张地图，认识群星 | 航运派</title>
+  <meta name="description" content="航运派 AI 拾光阁科普，盘点当前国内外主要大模型，逐一梳理各家产品的研发背景、能力特长与适用场景，覆盖闭源旗舰、国产新秀与开源阵营，助你按任务需求快速选型、不再被模型名册绕晕。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ai-models.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=port-w43-article-20261114" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+  <style>
+    .article code {
+      font-family: "Inter Tight", Consolas, Monaco, monospace;
+      font-size: .92em;
+      background: rgba(212, 175, 55, .12);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    .article blockquote.note {
+      margin: 24px 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      background: rgba(212, 175, 55, .08);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-gray-light);
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <span class="eyebrow">AI 拾光阁</span>
+      <h1 class="article-title">当前国内外主要大模型：一张地图，认识群星</h1>
+      <div class="article-meta">航运派威廉 · 2026-11-17 · 阅读约 15 分钟</div>
+      <p class="article-lede">到了 2026 年，AI 早已不是一个名字的天下。GPT、Claude、Gemini、Kimi、DeepSeek、通义、豆包……一串名字扑面而来，像一夜之间亮起的满天星。它们各自是谁、擅长什么、和我有什么关系？这篇不谈跑分、不排座次，只想陪你认一认这片星空。认识之后，你自然会知道，哪一颗适合你。</p>
+
+      <blockquote class="note">信息核对于 2026 年 11 月 17 日。大模型更新极快，型号与价格请以各家官网当前页面为准；文中排名分别引自 SuperCLUE 2026 年 11 月榜与 Artificial Analysis 智能指数 v5，均注明机构与时间，仅作参考。</blockquote>
+
+      <h2>一、先看清地图：没有"唯一最强"</h2>
+      <p>第一次面对这么多名字，最常见的疑问是：<strong>"哪个最好？"</strong></p>
+      <p>如果只想要一个答案，恐怕要失望了。真实情况更像是——没有全能冠军，只有各有所长的选手。有人擅长写文章，有人擅长写代码；有人长于处理几百页的长文档，有人胜在便宜、快、开源自由。</p>
+      <p>于是先记住两件事，后面就不容易迷路：</p>
+      <ul>
+        <li><strong>它们分属不同的公司</strong>，就像手机有苹果、华为、小米，各有各的生态和性格；</li>
+        <li><strong>同一家公司往往有好几档模型</strong>，旗舰的贵而强，轻量的快而省，并不是"一个模型打天下"。</li>
+      </ul>
+      <p>把这两件事想明白，再看下面这些名字，就从"一团乱麻"变成"一张地图"了。</p>
+
+      <h2>二、国外的主要玩家</h2>
+      <p>国外这一侧，主要有六家值得认识。它们大多是闭源模型——你通过网页或 API 使用，看不到内部细节。</p>
+      <p><strong>OpenAI · ChatGPT —— 最广为人知的"全能选手"。</strong><br>ChatGPT 是很多人第一次接触 AI 的入口，功能最全：聊天、画图、语音、智能体、工具调用，生态也最丰富。它的模型已迭代到 GPT-6 系列，其中 GPT-6.1 Sol 在多个中立方测评里位居前列。特点是"什么都拿得出手"，短板是高档功能多在付费档位。</p>
+      <p><strong>Anthropic · Claude —— 文字与长文档的"优等生"。</strong><br>Claude 在写作的语感、分寸和长文档的理解上口碑很好，也是程序员群体里的热门选择。它通常分为旗舰的 Opus、日常主力的 Sonnet、轻量的 Haiku 等档位，各司其职。适合写报告、读合同、做长篇分析这类"既要长、又要稳"的活。</p>
+      <p><strong>Google · Gemini —— 谷歌生态里的"超长记忆者"。</strong><br>Gemini 最大的特点是上下文极长（一次能吃下几本书的量），并且在"幻觉控制"上表现突出——更少一本正经地胡说。它深度嵌在 Gmail、文档、网盘这些谷歌应用里；如果你日常就用谷歌全家桶，它的加成最明显。</p>
+      <p><strong>xAI · Grok —— 与社交平台 X 打通的"实时观察者"。</strong><br>Grok 的看家本事是实时信息：它和 X（原推特）打通，追热点、查正在发生的事很在行。是个有鲜明特长、但不一定适合当主力日常助手的"专才"。</p>
+      <p><strong>Meta · Llama / Muse —— 开源阵营的"重量级代表"。</strong><br>Meta 的 Llama 系列是开源世界的基石之一，许多第三方模型都基于它改造；你可以自己下载部署、数据不出本地。旗下的 Muse 系列则更面向普通用户的个人助理场景。适合重视隐私、想自己掌控模型的团队。</p>
+      <p><strong>Mistral —— 来自欧洲的"开放选项"。</strong><br>如果你不想把选择都押在美国大厂身上，Mistral 是欧洲的主流答案：主打开放模型、欧洲本地托管和价格克制。是个值得知道的"第三选择"。</p>
+
+      <h2>三、国内的主要玩家</h2>
+      <p>国内这一侧更热闹，也更有意思——<strong>很多家都走开源路线</strong>，把模型权重公开出来，任何人都能下载、部署、二次开发。这在国外并不常见。</p>
+      <p><strong>深度求索 · DeepSeek —— "性价比之王"。</strong><br>DeepSeek 凭借便宜又好用杀出重围，在国内外都赚足了口碑。它开源、API 价格极低，是很多开发者自动化任务的首选。</p>
+      <p><strong>月之暗面 · Kimi —— 长文本与低幻觉的"国内第一梯队"。</strong><br>Kimi 以能读超长文档著称，在幻觉控制上尤其出色。在最新的 SuperCLUE 中文测评里，Kimi K3.1 Pro 是国内模型中的第一名。如果你要处理长材料、又怕 AI 瞎编，它很合适。</p>
+      <p><strong>阿里 · 通义千问 Qwen —— 开源生态最齐全的一家。</strong><br>Qwen 几乎是"型号最丰富"的代名词：从旗舰的 Max 到轻量的 Flash，从文本到多模态，选择非常多，开源版本也被全球开发者广泛使用。想找"总有一款适合我"的开源模型，这里选择最多。</p>
+      <p><strong>字节跳动 · 豆包 —— 面向大众的"国民应用"。</strong><br>豆包贴近普通用户，入口浅、上手快，在内容创作、日常问答等场景铺得很广。如果你想找一个"不用配置、打开就能用"的国产助手，它是最容易接触到的一类。</p>
+      <p><strong>智谱 · GLM —— 开源第一梯队的常客。</strong><br>智谱的 GLM 系列长期稳居国内开源模型前列，最新一代 GLM-5.3 在 SuperCLUE 榜上位列国内开源前三，学术与工程底子都很扎实。</p>
+      <p><strong>腾讯 · 混元 —— 大厂自研的实力派。</strong><br>腾讯的混元系列这两年进步很快，最新的 Hy4 采用开源路线，在最新的 SuperCLUE 中文榜上，与国内第一梯队同台竞技。依托腾讯的应用生态，它是很多人"不知不觉就用上"的模型。</p>
+      <p><strong>百度 · 文心（ERNIE）—— 国内最早的一批探路者。</strong><br>作为国内最早推出的大模型之一，文心一路迭代至今，在搜索、企业服务等场景积累深厚，是绕不开的老牌选手。</p>
+      <p><strong>MiniMax —— 开放而灵活的后来者。</strong><br>MiniMax 的 M3 系列走开源路线，模型规格不小却保持轻量激活，在 SuperCLUE 榜上与多家第一梯队分数接近，是开源阵营里活跃的一员。</p>
+      <p><strong>阶跃星辰 · Step —— 专攻推理的新锐。</strong><br>阶跃星辰的 Step 系列同样开源，最新一代主打数理与推理能力，在测评中稳步进入国内前列，是被不少开发者看好的一支。</p>
+      <p><strong>科大讯飞 · 星火 —— 从语音起家的老兵。</strong><br>讯飞本就以语音技术见长，星火大模型延续这一底色，在教育、语音交互等场景有天然优势，是非互联网大厂里的一支重要力量。</p>
+      <p><strong>小米 · MiMo —— 走向端侧的探索者。</strong><br>小米的 MiMo 系列主打开源，并且强调"开启思考"的推理模式，贴合小米在终端设备上的生态布局，是"让模型跑在身边设备上"这类方向的代表。</p>
+      <p><strong>美团 · LongCat —— 扎根本地生活的模型。</strong><br>美团的 LongCat 把大模型能力带进本地生活与服务业场景，是"AI 落到具体行业里"的一个样本。</p>
+      <blockquote>这张"群星谱"只是当下的一帧。到 2026 年，上面每一家早已不是初出茅庐的新秀，而是各自有型号、有成绩、有明确方向的正式玩家。星空还在增加新的星星。</blockquote>
+
+      <h2>四、最新的权威排名：谁排在哪里</h2>
+      <p>认完名字，你也许想知道：有没有一份"官方成绩单"可以参考？有。这里列两份当前最新、常被引用的权威榜单——都注明机构与时间，方便你日后核对。</p>
+      <p><strong>其一：SuperCLUE 2026 年 11 月通用大模型榜单</strong></p>
+      <p>由中文大模型测评基准 <strong>SuperCLUE</strong> 发布，2026 年 11 月 5 日公布，官网榜单页面 11 月 17 日更新。这是国内中立测评机构（脱胎于 2019 年的 CLUE 基准），本期共 19 款国内外模型参评，覆盖智能体编程、数理推理、幻觉控制、精确指令遵循、超长上下文五个维度，总分满分 100。按榜单说明，<strong>国际模型与部分国内模型仅作参考、不参与排名</strong>（表中以"参考"标注）。</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>名次</th><th>模型</th><th>机构</th><th>总分</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>参考</td><td>Gemini-4-Argon</td><td>Google</td><td>73.62</td></tr>
+          <tr><td>参考</td><td>GPT-6.1-Sol</td><td>OpenAI</td><td>71.76</td></tr>
+          <tr><td>1</td><td><strong>Kimi K3.1 Pro</strong></td><td>月之暗面</td><td>61.46</td></tr>
+          <tr><td>2</td><td><strong>DeepSeek V4.1 Flash</strong></td><td>DeepSeek</td><td>58.95</td></tr>
+          <tr><td>3</td><td><strong>GLM-5.3</strong></td><td>智谱 AI</td><td>50.66</td></tr>
+          <tr><td>参考</td><td>Grok 4.7</td><td>xAI</td><td>49.66</td></tr>
+          <tr><td>4</td><td>GLM-5.3-Flash</td><td>智谱 AI</td><td>47.18</td></tr>
+          <tr><td>5</td><td>Qwen3.8-Max</td><td>阿里</td><td>43.22</td></tr>
+          <tr><td>6</td><td>Hy4（混元）</td><td>腾讯</td><td>42.96</td></tr>
+          <tr><td>7</td><td>Doubao Seed 2.1 Pro（豆包）</td><td>字节跳动</td><td>42.06</td></tr>
+          <tr><td>8</td><td>MiniMax M3.1-Flash</td><td>MiniMax</td><td>41.35</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <blockquote>解读：总分前两名是国际模型（Gemini、GPT），仅作参照；<strong>参与排名的国内模型中，Kimi、DeepSeek、GLM 位列前三</strong>，这也是当前国产开源模型的第一梯队。榜单还把分差 1 分以内的模型算作并列。</blockquote>
+      <p><strong>其二：Artificial Analysis 智能指数 v5</strong></p>
+      <p>由国际独立测评机构 <strong>Artificial Analysis</strong> 发布。该指数 2026 年 10 月 27 日升级到 v5 版，11 月初榜单显示前列为 <strong>Gemini 4 Carbon（Google）、Claude Opus 5.5（Anthropic）、GPT-6 Astra（OpenAI）</strong>。需要注意：榜首 Gemini 4 Carbon 当时仅向特定安全研究者开放，普通人能用的最高分模型实际是 Claude Opus 5.5。</p>
+      <blockquote>两个榜单口径不同、各有侧重，结论自然不完全一样——这正提醒我们：<strong>排名是参考，不是圣旨</strong>。看榜时先看清楚"谁发布、何时发布、测的是什么"，比单纯记住名次更重要。</blockquote>
+
+      <h2>五、看懂这些名字：四个正在发生的变化</h2>
+      <p>名字和排名都看过了，再说说这片星空正在往哪走。理解这四点，比记住十个型号更管用。</p>
+      <p><strong>1. 开源与闭源，两条路并行。</strong><br>国外大厂多为闭源（只用不公开），国内则大量开源（权重公开、可自己部署）。开源的好处是自由、可控、数据不出本地；闭源的好处是开箱即用、性能通常领先。没有对错，看你在意什么。</p>
+      <p><strong>2. "分档"成了通行做法。</strong><br>几乎每家都分成旗舰（最强最贵）、主力（日常均衡）、轻量（快而便宜）三档。这其实对普通人很友好——你不必为偶尔的简单任务付旗舰的钱，按需要选档位即可。</p>
+      <p><strong>3. 新的赛场：更长、更真、会干活。</strong><br>比拼的重点，从"谁更聪明"转向了三件事：<strong>更长的上下文</strong>（一次读更多）、<strong>更低的幻觉</strong>（更少瞎编）、<strong>更强的智能体能力</strong>（能调用工具、自己动手完成任务）。这也是各家发布新模型时最爱强调的指标。</p>
+      <p><strong>4. 迭代极快，别追着跑。</strong><br>有人焦虑"刚学会一个，又出新了"。其实大可不必——底层能力的变化，远没有名字变得那么快。把心思放在"怎么用它解决我的问题"上，比追型号更划算。</p>
+
+      <h2>六、给普通人的三点建议</h2>
+      <p><strong>第一，不必追新，够用就好。</strong><br>最新的旗舰往往最贵，而很多日常任务，中端甚至轻量模型就能漂亮完成。就像不必人人都买顶配手机。</p>
+      <p><strong>第二，按场景选，不按榜单选。</strong><br>跑分高，不等于在你的任务上好用。写材料多，就试试文字见长的；读长文档多，就找上下文长的；在乎数据和成本，就看看开源和便宜的。<strong>拿你自己真实的五个问题去试，比看十份榜单都准。</strong></p>
+      <p><strong>第三，善用"分档"和"切换"。</strong><br>把简单的活交给便宜模型，复杂的活再交给旗舰；很多工具都支持随时切换模型。别把一家、一个型号当成唯一答案——这片星空的好处，恰恰是选择很多。</p>
+
+      <h2>小结</h2>
+      <p>从"面对满屏名字眼花缭乱"，到"看懂一张群星地图"，其实只隔了一层窗户纸。</p>
+      <p>模型会变，名字会换，榜单会翻新——但看清地图的方法不会过时：<strong>知道有谁、知道自己要什么、然后动手试一试。</strong></p>
+      <p>星空很亮，但照亮路的，始终是你迈出的那一步。先拾一束光，便是出发。</p>
+
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>

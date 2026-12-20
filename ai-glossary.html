@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n-title="title_aiglossary">AI 术语表 · 中英对照 · 航运派 Trans Pi</title>
+  <meta name="description" content="AI 术语表，中英对照的人工智能词库，用通俗语言解释常用术语，支持中英文实时搜索与字母索引，助你快速定位英文缩写、中文名称或释义关键词，零基础也能读懂 AI 话题。" />
+  <link rel="canonical" href="https://www.transpi.cn/ai-glossary.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="stylesheet" href="tool.css?v=transpi-tools-20261022" />
+  <style>
+    .glossary-toolbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10,22,40,.92); backdrop-filter: blur(6px);
+      padding: 18px 0 14px; border-bottom: 1px solid #23344f;
+      margin-bottom: 26px;
+    }
+    .glossary-search {
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+    .glossary-search input {
+      flex: 1 1 320px;
+      background: var(--navy-2); border: 1px solid #2a3a55; color: var(--text);
+      border-radius: 999px; padding: 12px 18px; font-size: 15px; font-family: inherit;
+    }
+    .glossary-search input:focus { outline: none; border-color: var(--gold); }
+    .glossary-count { color: var(--text-gray); font-size: 13px; white-space: nowrap; }
+    .glossary-count b { color: var(--gold); }
+    .alpha-nav {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;
+    }
+    .alpha-nav button {
+      min-width: 34px; padding: 5px 8px; font-size: 13px;
+      background: var(--navy-2); border: 1px solid #2a3a55; color: var(--text-gray);
+      border-radius: 8px; cursor: pointer; font-family: inherit; transition: .15s;
+    }
+    .alpha-nav button:hover { border-color: var(--gold); color: var(--gold); }
+    .alpha-nav button.active { background: var(--gold); color: #0a1628; border-color: var(--gold); font-weight: 700; }
+    .alpha-nav button.disabled { opacity: .3; pointer-events: none; }
+    .glossary-list { display: block; }
+    .g-section { margin-bottom: 22px; }
+    .g-letter {
+      color: var(--gold); font-size: 22px; font-weight: 800;
+      padding: 12px 6px 8px; margin-bottom: 12px; border-bottom: 1px solid #23344f;
+    }
+    .g-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
+    }
+    .g-item {
+      background: var(--card-bg); border: 1px solid #23344f; border-radius: 12px;
+      padding: 16px 18px; transition: .2s;
+    }
+    .g-item:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 22px rgba(212,175,55,.14); }
+    .g-en { color: var(--gold); font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .g-zh { color: var(--text); font-size: 14px; font-weight: 600; margin: 4px 0 6px; }
+    .g-def { color: var(--text-gray); font-size: 13px; line-height: 1.6; }
+    .g-empty { color: var(--text-gray); text-align: center; padding: 60px 0; grid-column: 1/-1; }
+    mark { background: rgba(212,175,55,.35); color: #fff; border-radius: 3px; padding: 0 2px; }
+    .glossary-foot { color: var(--text-gray); font-size: 12px; margin-top: 36px; text-align: center; }
+  </style>
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+  <div class="tool-page" id="main" tabindex="-1">
+    <div class="tool-topline">
+      <a class="tool-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h1 class="tool-h1" data-i18n="toolh_aiglossary">AI 术语表 · 中英对照</h1>
+    <p class="tool-sub" data-i18n="toolsub_aiglossary">常用人工智能术语中英对照与通俗解释，支持中英文实时搜索，可经下方字母索引快速定位。输入英文缩写、中文名称或释义关键词即可实时筛选。</p>
+
+    <div class="glossary-toolbar">
+      <div class="glossary-search">
+        <input id="q" type="search" placeholder="搜索：英文术语 / 中文名称 / 释义（如 LLM、大模型、提示词）" autocomplete="off" />
+        <span class="glossary-count">共 <b id="cnt">0</b> 条</span>
+      </div>
+      <div class="alpha-nav" id="alpha"></div>
+    </div>
+
+    <div class="glossary-list" id="list"></div>
+    <p class="glossary-foot">航运派 Trans Pi 整理 · AI 拾光阁</p>
+  </div>
+
+  <script>
+    var GLOSSARY = [
+      {en:"AI (Artificial Intelligence)", zh:"人工智能", def:"让机器模拟人类智能——学习、推理、感知、决策——的技术总称，是机器学习、深度学习等的上层概念。"},
+      {en:"Agent (AI Agent)", zh:"智能体", def:"能自主感知环境、规划步骤并调用工具执行任务以达成目标的 AI 程序，可多步完成复杂工作。"},
+      {en:"AGI (Artificial General Intelligence)", zh:"通用人工智能", def:"设想中能在任意任务上达到或超越人类水平的“全能”AI；目前尚未实现，属于研究愿景。"},
+      {en:"Alignment", zh:"对齐", def:"让 AI 的目标、行为与人类意图和价值观保持一致的研究方向，是安全与可控的核心课题。"},
+      {en:"Attention", zh:"注意力机制", def:"Transformer 的核心组件，让模型在处理某个词时动态“关注”输入中与之相关的其他位置。"},
+      {en:"API (Application Programming Interface)", zh:"应用程序接口", def:"不同软件互相调用的统一接口；通过 API 可把大模型接入自己的产品与流程。"},
+      {en:"Bias", zh:"偏差 / 偏见", def:"模型因训练数据或算法而带上的不公平或系统性错误倾向，需要在评估与调优时重点关注。"},
+      {en:"Backpropagation", zh:"反向传播", def:"训练神经网络时，从输出层向回逐层计算误差、据此调整参数的核心算法。"},
+      {en:"Benchmark", zh:"基准测试", def:"用标准数据集与任务统一衡量模型能力高下的评测方法，便于横向比较。"},
+      {en:"CNN (Convolutional Neural Network)", zh:"卷积神经网络", def:"擅长处理图像等网格数据的神经网络，通过卷积核提取局部特征，是计算机视觉的常客。"},
+      {en:"Computer Vision", zh:"计算机视觉", def:"让机器“看懂”图像与视频（识别、检测、分割）的人工智能方向。"},
+      {en:"Context Window", zh:"上下文窗口", def:"模型单次对话能“记住”的最大文本长度，通常以 token 计；超出部分会被截断或遗忘。"},
+      {en:"Copilot", zh:"副驾驶", def:"嵌入原有软件、在旁辅助人完成任务的 AI 助手，如写代码、写文档、做分析。"},
+      {en:"CUDA (Compute Unified Device Architecture)", zh:"统一计算架构", def:"NVIDIA 的并行计算平台；深度学习训练与推理高度依赖 GPU 与 CUDA 加速。"},
+      {en:"Chain-of-Thought (CoT)", zh:"思维链", def:"让模型“一步步思考”再作答的提示技巧，可显著提升数学与逻辑等复杂推理表现。"},
+      {en:"Deep Learning", zh:"深度学习", def:"基于多层神经网络的机器学习分支，靠海量数据自动学习层次化特征表示。"},
+      {en:"Diffusion Model", zh:"扩散模型", def:"通过逐步去噪来生成图像、音频等内容的生成模型，如 Stable Diffusion。"},
+      {en:"Data Augmentation", zh:"数据增强", def:"对训练样本做翻转、裁剪、加噪等变换以扩充数据量、提升模型泛化能力。"},
+      {en:"Embedding", zh:"嵌入 / 向量表示", def:"把词、图等对象映射为低维实数向量，使语义相近者向量也相近，是检索与相似度计算的基础。"},
+      {en:"Explainability (XAI)", zh:"可解释性", def:"让模型的决策过程可被人类理解与信赖的研究方向，对高风险应用尤为重要。"},
+      {en:"Edge AI", zh:"边缘 AI", def:"在手机、摄像头等终端设备上直接运行的 AI，无需上传云端，低延迟且更注重隐私。"},
+      {en:"Fine-tuning", zh:"微调", def:"在预训练模型基础上，用特定领域数据继续训练以适配具体任务的做法。"},
+      {en:"Foundation Model", zh:"基础模型", def:"在海量数据上预先训练、可经微调或提示适配多种任务的大模型，如大语言模型。"},
+      {en:"Few-shot Learning", zh:"少样本学习", def:"仅用极少量示例就让模型学会新任务的能力；在提示中给出样例即“情境学习”。"},
+      {en:"Generative AI", zh:"生成式 AI", def:"能生成文本、图像、音频、代码等新内容的 AI，区别于只做分类或预测的判别模型。"},
+      {en:"GPT (Generative Pre-trained Transformer)", zh:"生成式预训练变换器", def:"以 Transformer 为基础、经生成式预训练的大语言模型系列，是现代对话式 AI 的代表架构。"},
+      {en:"GPU (Graphics Processing Unit)", zh:"图形处理器", def:"擅长大规模并行计算，是训练与运行大模型的关键硬件，性价比远高于 CPU。"},
+      {en:"Gradient", zh:"梯度", def:"指示“损失应如何调整参数”的方向与大小，是优化算法更新参数的依据。"},
+      {en:"Hallucination", zh:"幻觉", def:"模型一本正经地输出错误或编造的内容；使用生成式 AI 时需要重点甄别与核实。"},
+      {en:"Heuristic", zh:"启发式", def:"不保证最优、但凭经验快速得出可用解的近似方法，常用于规则与搜索。"},
+      {en:"Inference", zh:"推理（预测）", def:"模型训练完成后，用其对新输入做出预测或生成输出的过程，区别于训练阶段。"},
+      {en:"Instruction Tuning", zh:"指令微调", def:"用“指令—回答”数据训练模型，使其更听得懂并遵循人类自然语言指令。"},
+      {en:"Iteration", zh:"迭代", def:"反复执行“计算—修正”的循环过程，是模型训练与参数优化的基本节奏。"},
+      {en:"LLM (Large Language Model)", zh:"大语言模型", def:"在海量文本上训练、能理解与生成自然语言的超大规模模型，是当前生成式 AI 的核心。"},
+      {en:"Loss Function", zh:"损失函数", def:"衡量模型预测与真实答案差距的函数，训练的目标就是不断最小化它。"},
+      {en:"LoRA (Low-Rank Adaptation)", zh:"低秩适配", def:"一种轻量微调方法，只训练少量新增参数即可适配新任务，省时省显存。"},
+      {en:"Machine Learning", zh:"机器学习", def:"让计算机从数据中自动归纳规律、无需逐条编程的人工智能方法总称。"},
+      {en:"Multimodal", zh:"多模态", def:"能同时处理文本、图像、音频、视频等多种类型输入的模型能力。"},
+      {en:"Model", zh:"模型", def:"从数据中学到的、可对新输入做出预测的“函数 / 系统”本身，是 AI 能力的载体。"},
+      {en:"Neural Network", zh:"神经网络", def:"受脑神经元启发的计算结构，由层层相连的节点组成，是深度学习的基石。"},
+      {en:"NLP (Natural Language Processing)", zh:"自然语言处理", def:"让机器理解、生成与处理人类语言的技术方向，是大语言模型的前身与基础。"},
+      {en:"Overfitting", zh:"过拟合", def:"模型过度“背下”训练数据而丧失泛化能力，遇到新样本就失灵，需用正则等手段抑制。"},
+      {en:"Optimization", zh:"优化", def:"通过调整参数最小化损失、提升模型表现的求解过程。"},
+      {en:"Prompt", zh:"提示词", def:"你向 AI 输入的指令或问题；提示写得越清楚具体，输出越贴合你的真实需求。"},
+      {en:"Pre-training", zh:"预训练", def:"用海量无标注或弱标注数据先训练出通用基础模型的过程，是后续微调的前置阶段。"},
+      {en:"Parameter", zh:"参数", def:"模型内部可学习的数值（权重）；参数量越大通常容量越强，也越耗费算力与显存。"},
+      {en:"Quantization", zh:"量化", def:"用更低精度（如 8 位）存储模型参数，从而减小体积、加速推理，几乎不损效果。"},
+      {en:"RAG (Retrieval-Augmented Generation)", zh:"检索增强生成", def:"先检索权威资料、再让模型据此作答，可缓解幻觉并引入时效与私有知识。"},
+      {en:"Reinforcement Learning", zh:"强化学习", def:"智能体通过“试错—奖励”来学习最优策略的方法，常用于博弈与控制的训练。"},
+      {en:"RLHF (Reinforcement Learning from Human Feedback)", zh:"人类反馈强化学习", def:"用人的偏好反馈训练模型，使其更合意、更安全，是 ChatGPT 等对齐的关键一步。"},
+      {en:"RNN (Recurrent Neural Network)", zh:"循环神经网络", def:"擅长处理序列数据的早期神经网络，可记忆前序信息，后被 Transformer 广泛取代。"},
+      {en:"Reasoning", zh:"推理", def:"模型进行逻辑推导、多步思考（如思维链）以得出答案的能力，是复杂任务的关键。"},
+      {en:"Supervised Learning", zh:"监督学习", def:"用“带标准答案”的数据训练模型，例如按已标注的图像学习分类。"},
+      {en:"Self-supervised Learning", zh:"自监督学习", def:"从无标注数据中自动构造监督信号来训练，是大模型预训练的主流范式。"},
+      {en:"Stable Diffusion", zh:"稳定扩散", def:"主流的开源图像生成扩散模型，支持文生图、图生图与局部重绘。"},
+      {en:"Singularity", zh:"奇点", def:"设想中 AI 自我迭代、智能呈指数级增长并超越人类的假想临界点，属未来学议题。"},
+      {en:"Transformer", zh:"变换器", def:"以注意力机制为核心的神经网络架构，是现代大语言模型与多模态模型的共同底座。"},
+      {en:"Token", zh:"词元 / 令牌", def:"模型处理文本的最小单位（不等同于字或词）；计费、限速与上下文窗口都以 token 计。"},
+      {en:"Training", zh:"训练", def:"用数据反复调整模型参数、让其学会规律的过程，需要算力与时间投入。"},
+      {en:"Temperature", zh:"温度", def:"控制生成随机性的参数：越低越确定、保守，越高越发散、有创意。"},
+      {en:"Tuning", zh:"调参 / 调优", def:"调整模型或提示中的超参数以获得更好效果的过程。"},
+      {en:"Unsupervised Learning", zh:"无监督学习", def:"在数据无标准答案时，让模型自行发现内在结构或聚类的学习方法。"},
+      {en:"Vector", zh:"向量", def:"一组有序数字，用来数值化表示词、图等对象及其语义关系，是嵌入的载体。"},
+      {en:"Vision Transformer (ViT)", zh:"视觉变换器", def:"把图像切块当作“词”、再用 Transformer 处理图像的视觉模型，打通了视觉与语言架构。"},
+      {en:"Zero-shot Learning", zh:"零样本学习", def:"不提供任何示例、仅靠模型已有能力直接完成新任务，体现模型的泛化水平。"},
+      {en:"Guardrail", zh:"护栏 / 安全围栏", def:"为限制模型输出有害或越界内容而设的规则、过滤与拦截机制。"},
+      {en:"Prompt Engineering", zh:"提示工程", def:"系统地设计、测试与优化提示词，以稳定获取更高质量模型输出的方法。"},
+      {en:"Chatbot", zh:"聊天机器人", def:"以对话形式与用户交互的 AI 程序，常见于智能客服、个人助手等场景。"},
+      {en:"Sampling", zh:"采样", def:"从模型输出的概率分布中挑选下一个 token 的过程，受温度等参数影响。"},
+
+      {en:"Activation Function", zh:"激活函数", def:"神经网络每层后引入的非线性变换（如 ReLU、Sigmoid），让模型能拟合复杂规律；没有它，多层网络会退化为单层。"},
+      {en:"Adam", zh:"Adam 优化器", def:"当前最常用的一阶优化算法，结合动量法与自适应学习率，收敛快且省调参。"},
+      {en:"ASR (Automatic Speech Recognition)", zh:"自动语音识别", def:"把语音转成文字的技术，是语音助手、会议记录、字幕生成的基础。"},
+      {en:"Autoencoder", zh:"自编码器", def:"一种无监督网络，先压缩再重建输入以学习紧凑表示，常用于降噪、异常检测与特征提取。"},
+      {en:"AUC (Area Under ROC Curve)", zh:"ROC 曲线下面积", def:"衡量二分类模型整体区分能力的指标，越接近 1 越好，对类别不平衡较稳健。"},
+      {en:"BERT", zh:"BERT", def:"以掩码预训练为核心的双向语言模型，擅长理解文本语义，是搜索、问答等任务的常用底座。"},
+      {en:"Batch", zh:"批次", def:"一次训练迭代中同时送入模型的样本集合；批次越大越稳但越占显存。"},
+      {en:"Batch Normalization", zh:"批归一化", def:"在层间把激活值标准化，加速收敛、稳定训练，是深度网络的常见组件。"},
+      {en:"BLEU", zh:"BLEU 分数", def:"机器翻译等生成任务的自动评测指标，比较生成文本与参考文本的 n-gram 重合度。"},
+      {en:"Claude", zh:"Claude", def:"Anthropic 推出的大语言模型系列，以长上下文、强推理与稳健的对话表现著称。"},
+      {en:"Contrastive Learning", zh:"对比学习", def:"通过“拉近相似样本、推远不相似样本”来学习表示的自监督方法，是很多视觉与语言模型的基础。"},
+      {en:"Cross-Attention", zh:"交叉注意力", def:"让一个序列“关注”另一个序列的注意力机制，常见于翻译、图文等多源信息融合场景。"},
+      {en:"Cross-Entropy", zh:"交叉熵", def:"分类任务最常用的损失函数，衡量预测概率分布与真实分布之间的差距。"},
+      {en:"Curriculum Learning", zh:"课程学习", def:"让模型像人一样由易到难地安排训练样本顺序，常能提升最终效果与稳定性。"},
+      {en:"DALL·E", zh:"DALL·E", def:"OpenAI 推出的文生图模型系列，可根据文字描述生成风格多样的图像。"},
+      {en:"Data Labeling", zh:"数据标注", def:"为原始数据人工或自动打上标签（如框出物体、标出情感），是监督学习的前提。"},
+      {en:"Decoder", zh:"解码器", def:"把内部表示转回文本或图像的组件；自回归生成模型逐 token 输出就靠它。"},
+      {en:"Deepfake", zh:"深度伪造", def:"用深度学习生成以假乱真的换脸、换声等合成内容，需警惕被滥用与误导。"},
+      {en:"Distillation (Knowledge Distillation)", zh:"知识蒸馏", def:"用大模型（教师）指导小模型（学生）训练，使小模型在更小体积下逼近大模型能力。"},
+      {en:"Dropout", zh:"丢弃法", def:"训练时随机“关闭”部分神经元，强制网络不依赖特定路径，是抑制过拟合的常用手段。"},
+      {en:"Early Stopping", zh:"早停", def:"在验证集表现开始变差时就停止训练，防止过拟合且省算力。"},
+      {en:"Emergence (Emergent Ability)", zh:"涌现", def:"模型规模跨过阈值后“突然”具备原先没有的能力，是大模型最令人惊讶也最被热议的现象。"},
+      {en:"Encoder", zh:"编码器", def:"把输入（文本、图像）压缩为内部向量表示的组件，常与解码器配对构成编码-解码结构。"},
+      {en:"Encoder–Decoder", zh:"编码–解码结构", def:"先由编码器提炼信息、再由解码器生成结果的主流架构，广泛用于翻译、摘要等序列任务。"},
+      {en:"Epoch", zh:"训练轮次", def:"模型完整看过一遍全部训练数据的次数；轮次越多不一定越好，需配合早停与验证。"},
+      {en:"F1 Score", zh:"F1 分数", def:"精确率与召回率的调和平均，综合衡量分类模型在“查得准”与“查得全”之间的平衡。"},
+      {en:"Flash Attention", zh:"闪存注意力", def:"一种高效实现注意力计算的算法，显著降低显存占用并加速长上下文推理。"},
+      {en:"Function Calling", zh:"函数调用", def:"让模型按约定格式输出调用某个外部函数/API 的请求，从而获取实时数据或执行动作。"},
+      {en:"GAN (Generative Adversarial Network)", zh:"生成对抗网络", def:"由生成器与判别器相互博弈训练的生成模型，能产出以假乱真的图像等，是扩散模型之前的主流。"},
+      {en:"Gemini", zh:"Gemini", def:"Google 推出的多模态大模型系列，原生支持文本、图像、音频、视频等联合理解与生成。"},
+      {en:"Ground Truth", zh:"真值 / 标准答案", def:"评测或训练时作为“正确答案”的参考标注，用于衡量模型预测的偏差。"},
+      {en:"Grounding", zh:"事实锚定", def:"让模型回答锚定到可核实的来源（如检索到的文档、工具返回的数据），以减少凭空编造。"},
+      {en:"Hugging Face", zh:"Hugging Face", def:"全球最大的开源模型与数据集社区与工具平台，提供 Transformers 库便于加载各类模型。"},
+      {en:"In-Context Learning", zh:"上下文学习", def:"不改模型权重，仅靠提示中提供的示例就让模型学会新任务，是提示工程的核心机理。"},
+      {en:"Jailbreak", zh:"越狱", def:"用特殊提示诱导模型绕过安全限制输出不应输出的内容，是安全防御的重点对象。"},
+      {en:"KV Cache", zh:"键值缓存", def:"生成时缓存注意力中的键/值，避免重复计算、加速自回归解码，是推理提速的关键。"},
+      {en:"Knowledge Graph", zh:"知识图谱", def:"以“实体—关系—实体”三元组组织知识的图结构，可增强检索、问答与推理的可解释性。"},
+      {en:"LangChain", zh:"LangChain", def:"用于编排大模型应用的开源框架，把模型、工具、记忆与检索串成可复用的流程与智能体。"},
+      {en:"Latent Space", zh:"潜空间", def:"模型内部高维向量空间，语义相近的对象在其中的位置也相近，是生成与检索的“地图”。"},
+      {en:"Learning Rate", zh:"学习率", def:"每步更新参数时的步长；过大易震荡、过小收敛慢，是训练最关键的超参数之一。"},
+      {en:"Llama", zh:"Llama", def:"Meta 开源的大语言模型系列，因可本地部署与微调而广泛用于研究与产品。"},
+      {en:"LSTM (Long Short-Term Memory)", zh:"长短期记忆网络", def:"一种带门控机制的循环网络，能更好捕捉长程依赖，常用于时间序列与早期序列建模。"},
+      {en:"Mamba / State Space Model", zh:"状态空间模型", def:"以线性状态递推替代注意力的新架构，在长序列上更高效，被视为 Transformer 的潜在替代。"},
+      {en:"Mask", zh:"掩码", def:"用来指示“哪些位置要处理、哪些要遮蔽”的标记，如 BERT 的掩码填空、自回归的因果掩码。"},
+      {en:"MCP (Model Context Protocol)", zh:"模型上下文协议", def:"让大模型以统一方式连接外部数据源与工具（如数据库、日历）的开放协议，便于搭建智能体。"},
+      {en:"Midjourney", zh:"Midjourney", def:"以高艺术质感著称的文生图服务，通过自然语言描述即可生成风格化图像。"},
+      {en:"Mixture of Experts (MoE)", zh:"混合专家", def:"把模型拆成多个“专家”子网络、每次只激活部分，从而在增大参数时不等比例增加算力。"},
+      {en:"Multi-Agent", zh:"多智能体", def:"由多个分工协作的 AI 智能体共同完成复杂任务，常通过讨论、分工与评审提升结果质量。"},
+      {en:"Named Entity Recognition (NER)", zh:"命名实体识别", def:"从文本中识别人名、地名、机构、时间等实体并归类的信息抽取任务。"},
+      {en:"NLU (Natural Language Understanding)", zh:"自然语言理解", def:"在“读懂字面”之外进一步理解意图、情绪与关系，是对话系统与搜索的核心能力。"},
+      {en:"OCR (Optical Character Recognition)", zh:"光学字符识别", def:"把图片中的文字识别为可编辑文本的技术，常用于票据、证件、文档的数字化。"},
+      {en:"ONNX", zh:"ONNX", def:"开放的神经网络交换格式，让模型可在不同框架与硬件间移植部署。"},
+      {en:"Optimizer", zh:"优化器", def:"决定“如何沿梯度更新参数”的算法，如 SGD、Adam，直接影响训练速度与稳定性。"},
+      {en:"Perplexity", zh:"困惑度", def:"衡量语言模型对文本的“意外程度”，越低表示模型对语言把握越好，常用于预训练评估。"},
+      {en:"Positional Encoding", zh:"位置编码", def:"为输入 token 注入“次序”信息，使本来无序的注意力能感知词语先后与距离。"},
+      {en:"Precision", zh:"精确率", def:"预测为正的样本中真正为正的比例，衡量“查出来的有多少是对的”。"},
+      {en:"Pruning", zh:"剪枝", def:"移除模型中冗余的连接或通道以压缩体积、加速推理，常配合量化进一步提升效率。"},
+      {en:"PyTorch", zh:"PyTorch", def:"主流的深度学习框架，以动态图与易调试著称，是研究与模型训练的事实标准之一。"},
+      {en:"Qwen", zh:"通义千问 (Qwen)", def:"阿里推出的开源大语言模型系列，覆盖多语种与多尺寸，便于本地化与行业落地。"},
+      {en:"Recall", zh:"召回率", def:"真正为正的样本中被预测出来的比例，衡量“该查出来的有没有漏掉”。"},
+      {en:"Red Teaming", zh:"红队测试", def:"以对抗方式主动试探模型漏洞与越界风险的安全评估，类比“攻方演练”以提前修补。"},
+      {en:"Regularization", zh:"正则化", def:"在训练中施加约束（如 L1/L2、Dropout）以抑制过拟合、提升泛化的一系列方法。"},
+      {en:"ROUGE", zh:"ROUGE 分数", def:"面向文本摘要等任务的自动评测指标，比较生成与参考在词/句层面的重叠度。"},
+      {en:"Scaling Law", zh:"缩放定律", def:"经验规律：模型性能随参数、数据、算力增长而可预测地提升，是“大力出奇迹”的理论依据。"},
+      {en:"Self-Attention", zh:"自注意力", def:"让序列中每个位置都直接“关注”同一序列的其他位置，是 Transformer 捕捉长程依赖的核心。"},
+      {en:"Sentiment Analysis", zh:"情感分析", def:"判断文本所表达情绪倾向（正面/负面/中性）的任务，广泛用于舆情与客服。"},
+      {en:"SGD (Stochastic Gradient Descent)", zh:"随机梯度下降", def:"每次用部分样本估算梯度来更新参数的基础优化算法，是大批优化器的起点。"},
+      {en:"Softmax", zh:"Softmax", def:"把一组实数转成“总和为 1 的概率分布”的函数，常用于多分类与生成时挑选下一个 token。"},
+      {en:"Sora", zh:"Sora", def:"OpenAI 推出的文生视频模型，可按文字描述生成连贯、富有动态的视频片段。"},
+      {en:"Summarization", zh:"文本摘要", def:"把长文压缩为要点或短摘要的生成任务，是阅读辅助与信息整理的高频应用。"},
+      {en:"Synthetic Data", zh:"合成数据", def:"由模型或程序生成的训练数据，可在隐私受限或样本稀缺时补充真实数据。"},
+      {en:"System Prompt", zh:"系统提示", def:"在对话开头设定模型角色、边界与风格的隐藏指令，决定“它是谁、该怎么做”。"},
+      {en:"TensorFlow", zh:"TensorFlow", def:"Google 开源的机器学习框架，生态成熟、部署工具完善，常用于生产环境。"},
+      {en:"Tokenizer", zh:"分词器", def:"把文本切分为模型可处理的 token 的工具；不同模型使用不同的分词规则与词表。"},
+      {en:"Tool Use", zh:"工具使用", def:"让模型在需要时调用外部工具（搜索、计算、API）来补足自身短板，是智能体的关键能力。"},
+      {en:"Transfer Learning", zh:"迁移学习", def:"把在一种任务/数据上学会的知识迁移到新任务，可大幅减少新场景所需的数据与训练。"},
+      {en:"TTS (Text-to-Speech)", zh:"语音合成", def:"把文字转换为自然语音的技术，用于有声书、导航播报、无障碍阅读等场景。"},
+      {en:"Validation Set", zh:"验证集", def:"训练时留出的、不参与更新的样本集，用于监控过拟合并决定早停与调参。"},
+      {en:"Vector Database", zh:"向量数据库", def:"专门存储与检索向量（嵌入）的数据库，支持按相似度高速查找，是 RAG 的存储底座。"},
+      {en:"Watermark (AI Watermark)", zh:"AI 水印", def:"在 AI 生成内容中嵌入人眼难辨、可检测的信号，用于溯源与识别合成内容。"},
+      {en:"Whisper", zh:"Whisper", def:"OpenAI 开源的语音识别模型，多语种、鲁棒性强，常用于转录与字幕。"},
+      {en:"World Model", zh:"世界模型", def:"让智能体在内部形成对环境的“心理模拟”，用于预测后果、规划行动，是具身与视频生成的前沿方向。"}
+    ];
+    var listEl = document.getElementById('list');
+    var cntEl = document.getElementById('cnt');
+    var qEl = document.getElementById('q');
+    var alphaEl = document.getElementById('alpha');
+
+    // derive a letter key from the English term (A-Z, or # for digits/others)
+    function letterOf(en){
+      var c = (en || '').charAt(0).toUpperCase();
+      return /[A-Z]/.test(c) ? c : '#';
+    }
+    // group entries by letter, preserving GLOSSARY order
+    var groups = {};
+    var order = [];
+    GLOSSARY.forEach(function(d){
+      var L = letterOf(d.en);
+      if (!groups[L]) { groups[L] = []; order.push(L); }
+      groups[L].push(d);
+    });
+    var ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    function esc(s){ return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function hl(text, q){
+      text = text || '';
+      if (!q) return esc(text);
+      var i = text.toLowerCase().indexOf(q.toLowerCase());
+      if (i < 0) return esc(text);
+      return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i, i+q.length)) + '</mark>' + esc(text.slice(i+q.length));
+    }
+    function card(d, q){
+      return '<div class="g-item">'
+        + '<div class="g-en">' + hl(d.en, q) + '</div>'
+        + '<div class="g-zh">' + hl(d.zh, q) + '</div>'
+        + '<div class="g-def">' + hl(d.def, q) + '</div>'
+        + '</div>';
+    }
+
+    // render the full grouped A-Z list (also applies live search filter)
+    function renderAll(q){
+      q = (q || '').trim().toLowerCase();
+      var html = '';
+      var total = 0;
+      ALPHA.concat('#').forEach(function(L){
+        if (!groups[L] || !groups[L].length) return;
+        var items = groups[L].filter(function(d){
+          if (!q) return true;
+          return (d.en + ' ' + d.zh + ' ' + d.def).toLowerCase().indexOf(q) >= 0;
+        });
+        if (!items.length) return;
+        total += items.length;
+        html += '<section class="g-section" id="sec-' + L + '">'
+              + '<div class="g-letter">' + L + '</div>'
+              + '<div class="g-grid">' + items.map(function(d){ return card(d, q); }).join('') + '</div>'
+              + '</section>';
+      });
+      cntEl.textContent = total;
+      listEl.innerHTML = total ? html : '<div class="g-empty">没有匹配的术语，换个关键词试试～</div>';
+    }
+
+    // build the clickable A-Z quick-jump index
+    var btns = ['全部'].concat(ALPHA, '#');
+    btns.forEach(function(L){
+      var b = document.createElement('button');
+      b.textContent = L;
+      if (L === '全部') b.classList.add('active');
+      if (L !== '全部' && (!groups[L] || !groups[L].length)) b.classList.add('disabled');
+      b.addEventListener('click', function(){
+        var active = alphaEl.querySelector('.active');
+        if (active) active.classList.remove('active');
+        b.classList.add('active');
+        if (L === '全部'){
+          listEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          var sec = document.getElementById('sec-' + L);
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      alphaEl.appendChild(b);
+    });
+
+    qEl.addEventListener('input', function(){ renderAll(this.value); });
+    renderAll('');
+  </script>
+</body>
+</html>

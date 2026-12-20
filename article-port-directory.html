@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title data-i18n-title="title_portdir">全球港口中英文名称名录 · 航运派 Trans Pi</title>
+  <meta name="description" content="航运派全球港口名录，依据劳氏日报等权威榜单整理，收录一百零二个主要海运集装箱港口的中英文名称，按九大区域分组，支持实时搜索与区域筛选，方便对照查证与业务联络。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-port-directory.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tool.css?v=transpi-tools-20261022" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+  <style>
+    .dir-toolbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10,22,40,.94); backdrop-filter: blur(6px);
+      padding: 16px 0 14px; border-bottom: 1px solid #23344f;
+      margin: 24px 0 22px;
+    }
+    .dir-search { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .dir-search input, .dir-search select {
+      background: var(--navy-2); border: 1px solid #2a3a55; color: var(--text);
+      border-radius: 10px; padding: 11px 14px; font-size: 14px; font-family: inherit;
+    }
+    .dir-search input { flex: 1 1 320px; }
+    .dir-search input:focus, .dir-search select:focus { outline: none; border-color: var(--gold); }
+    .dir-count { color: var(--text-gray); font-size: 13px; white-space: nowrap; }
+    .dir-count b { color: var(--gold); }
+    .dir-table-wrap { overflow-x: auto; border: 1px solid #23344f; border-radius: 12px; }
+    .dir-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+    .dir-table thead th {
+      position: sticky; top: 0; background: #13213a; color: var(--gold);
+      text-align: left; padding: 13px 16px; font-weight: 600; white-space: nowrap;
+      border-bottom: 1px solid #2a3a55;
+    }
+    .dir-table tbody td {
+      padding: 11px 16px; border-bottom: 1px solid #1e2c44; color: var(--text);
+      vertical-align: top;
+    }
+    .dir-table tbody tr:last-child td { border-bottom: none; }
+    .dir-table tbody tr:nth-child(even) { background: rgba(255,255,255,.02); }
+    .dir-table tbody tr:hover { background: rgba(212,175,55,.07); }
+    .dir-group-row td {
+      background: #16243c !important; padding: 10px 16px !important;
+      color: var(--gold) !important; font-weight: 700; font-size: 13px;
+      letter-spacing: .5px; border-bottom: 1px solid #2a3a55 !important;
+    }
+    .dir-zh { font-weight: 600; line-height: 1.4; white-space: nowrap; }
+    .dir-en { color: var(--text); line-height: 1.4; }
+    .dir-country { color: var(--text-gray); white-space: nowrap; }
+    .dir-empty { color: var(--text-gray); text-align: center; padding: 50px 0; }
+    .dir-note {
+      background: var(--card-bg); border: 1px solid #23344f; border-left: 3px solid var(--gold);
+      border-radius: 8px; padding: 14px 18px; color: var(--text-gray);
+      font-size: 13px; line-height: 1.8; margin: 18px 0 0;
+    }
+    .dir-note b { color: var(--gold); }
+    mark { background: rgba(212,175,55,.35); color: #fff; border-radius: 3px; padding: 0 2px; }
+    @media (max-width: 768px) {
+      .dir-search input { flex-basis: 100%; }
+      .dir-toolbar { margin-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+  <div class="tool-page" id="main" tabindex="-1">
+    <div class="tool-topline">
+      <a class="tool-back" href="article-knowledge-list.html" data-i18n="back_knowledge">← 返回 · 航运知识库</a>
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h1 class="tool-h1" data-i18n="portdir_h1">全球港口中英文名称名录</h1>
+    <p class="tool-sub" data-i18n="portdir_sub">依据劳氏日报（Lloyd’s List）《One Hundred Container Ports 2026》及港口圈 2025 年全球百大集装箱港口榜单整理，收录全球 102 个主要海运集装箱港口的中文名与英文名，按九大区域分组。榜单中的「西北海港联盟」按成员拆分为西雅图港与塔科马港。仅列港口本体，不按吞吐量排名，支持中英文实时搜索与区域筛选。</p>
+
+    <div class="dir-toolbar">
+      <div class="dir-search">
+        <input id="q" type="search" placeholder="搜索港口中文名 / 英文名 / 国家地区" autocomplete="off" data-i18n-ph="portdir_ph" />
+        <select id="regionSel" aria-label="按区域筛选">
+          <option value="" data-i18n="portdir_region_all">全部区域</option>
+          <option value="东亚" data-i18n="portdir_rg_ea">东亚</option>
+          <option value="东南亚" data-i18n="portdir_rg_sea">东南亚</option>
+          <option value="南亚" data-i18n="portdir_rg_sa">南亚</option>
+          <option value="中东" data-i18n="portdir_rg_me">中东</option>
+          <option value="欧洲" data-i18n="portdir_rg_eu">欧洲</option>
+          <option value="非洲" data-i18n="portdir_rg_af">非洲</option>
+          <option value="北美" data-i18n="portdir_rg_na">北美</option>
+          <option value="南美" data-i18n="portdir_rg_sam">南美</option>
+          <option value="大洋洲" data-i18n="portdir_rg_oc">大洋洲</option>
+        </select>
+        <span class="dir-count"><b id="cnt">0</b> <span data-i18n="portdir_count">个港口</span></span>
+      </div>
+    </div>
+
+    <div class="dir-table-wrap">
+      <table class="dir-table">
+        <thead>
+          <tr>
+            <th data-i18n="portdir_th_zh">中文名称</th>
+            <th data-i18n="portdir_th_en">英文名称</th>
+            <th data-i18n="portdir_th_country">国家/地区</th>
+            <th data-i18n="portdir_th_region">所在区域</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="dir-empty" id="empty" hidden data-i18n="portdir_empty">没有匹配的港口，换个关键词试试。</div>
+    </div>
+
+    <p class="dir-note" data-i18n-html="portdir_note">本页内容最近更新于：<b>2026-11-25</b>。港口范围依据上述 2025 年吞吐量榜单整理，中文名为行业通用译名，英文名为港口通用英文名称。港口名称与统计口径可能随官方调整变化，请以 Lloyd’s List 及各港口官方发布为准。</p>
+  </div>
+
+  <script>
+    var PORTS = [{"z":"上海港","e":"Port of Shanghai","c":"中国","g":"东亚"},{"z":"新加坡港","e":"Port of Singapore","c":"新加坡","g":"东南亚"},{"z":"宁波舟山港","e":"Port of Ningbo-Zhoushan","c":"中国","g":"东亚"},{"z":"深圳港","e":"Port of Shenzhen","c":"中国","g":"东亚"},{"z":"青岛港","e":"Port of Qingdao","c":"中国","g":"东亚"},{"z":"广州港","e":"Port of Guangzhou","c":"中国","g":"东亚"},{"z":"釜山港","e":"Port of Busan","c":"韩国","g":"东亚"},{"z":"天津港","e":"Port of Tianjin","c":"中国","g":"东亚"},{"z":"杰贝阿里港","e":"Jebel Ali Port","c":"阿联酋","g":"中东"},{"z":"巴生港","e":"Port Klang","c":"马来西亚","g":"东南亚"},{"z":"鹿特丹港","e":"Port of Rotterdam","c":"荷兰","g":"欧洲"},{"z":"丹戎帕拉帕斯港","e":"Port of Tanjung Pelepas","c":"马来西亚","g":"东南亚"},{"z":"胡志明市港","e":"Ho Chi Minh City Port","c":"越南","g":"东南亚"},{"z":"安特卫普-布鲁日港","e":"Port of Antwerp-Bruges","c":"比利时","g":"欧洲"},{"z":"香港港","e":"Port of Hong Kong","c":"中国香港","g":"东亚"},{"z":"厦门港","e":"Port of Xiamen","c":"中国","g":"东亚"},{"z":"丹吉尔地中海港","e":"Tanger Med Port","c":"摩洛哥","g":"非洲"},{"z":"林查班港","e":"Laem Chabang Port","c":"泰国","g":"东南亚"},{"z":"洛杉矶港","e":"Port of Los Angeles","c":"美国","g":"北美"},{"z":"苏州港","e":"Port of Suzhou","c":"中国","g":"东亚"},{"z":"北部湾港","e":"Beibu Gulf Port","c":"中国","g":"东亚"},{"z":"长滩港","e":"Port of Long Beach","c":"美国","g":"北美"},{"z":"纽约-新泽西港","e":"Port of New York and New Jersey","c":"美国","g":"北美"},{"z":"高雄港","e":"Port of Kaohsiung","c":"中国台湾","g":"东亚"},{"z":"蒙德拉港","e":"Mundra Port","c":"印度","g":"南亚"},{"z":"海防港","e":"Hai Phong Port","c":"越南","g":"东南亚"},{"z":"汉堡港","e":"Port of Hamburg","c":"德国","g":"欧洲"},{"z":"丹戎不碌港","e":"Tanjung Priok Port","c":"印度尼西亚","g":"东南亚"},{"z":"科伦坡港","e":"Port of Colombo","c":"斯里兰卡","g":"南亚"},{"z":"那瓦舍瓦港","e":"Nhava Sheva Port","c":"印度","g":"南亚"},{"z":"日照港","e":"Port of Rizhao","c":"中国","g":"东亚"},{"z":"连云港港","e":"Port of Lianyungang","c":"中国","g":"东亚"},{"z":"阿布扎比港","e":"Khalifa Port","c":"阿联酋","g":"中东"},{"z":"马尼拉港","e":"Port of Manila","c":"菲律宾","g":"东南亚"},{"z":"桑托斯港","e":"Port of Santos","c":"巴西","g":"南美"},{"z":"营口港","e":"Port of Yingkou","c":"中国","g":"东亚"},{"z":"科隆港","e":"Port of Colón","c":"巴拿马","g":"南美"},{"z":"萨凡纳港","e":"Port of Savannah","c":"美国","g":"北美"},{"z":"瓦伦西亚港","e":"Port of Valencia","c":"西班牙","g":"欧洲"},{"z":"烟台港","e":"Port of Yantai","c":"中国","g":"东亚"},{"z":"大连港","e":"Port of Dalian","c":"中国","g":"东亚"},{"z":"塞得港","e":"Port Said","c":"埃及","g":"非洲"},{"z":"不来梅港","e":"Port of Bremerhaven","c":"德国","g":"欧洲"},{"z":"东京港","e":"Port of Tokyo","c":"日本","g":"东亚"},{"z":"阿尔赫西拉斯港","e":"Port of Algeciras","c":"西班牙","g":"欧洲"},{"z":"焦亚陶罗港","e":"Port of Gioia Tauro","c":"意大利","g":"欧洲"},{"z":"泗水港","e":"Port of Surabaya","c":"印度尼西亚","g":"东南亚"},{"z":"塞拉莱港","e":"Port of Salalah","c":"阿曼","g":"中东"},{"z":"休斯顿港","e":"Port of Houston","c":"美国","g":"北美"},{"z":"吉达港","e":"Port of Jeddah","c":"沙特阿拉伯","g":"中东"},{"z":"嘉兴港","e":"Port of Jiaxing","c":"中国","g":"东亚"},{"z":"比雷埃夫斯港","e":"Port of Piraeus","c":"希腊","g":"欧洲"},{"z":"卡塔赫纳港","e":"Port of Cartagena","c":"哥伦比亚","g":"南美"},{"z":"东莞港","e":"Port of Dongguan","c":"中国","g":"东亚"},{"z":"巴尔博亚港","e":"Port of Balboa","c":"巴拿马","g":"南美"},{"z":"南京港","e":"Port of Nanjing","c":"中国","g":"东亚"},{"z":"曼萨尼约港","e":"Port of Manzanillo","c":"墨西哥","g":"北美"},{"z":"福州港","e":"Port of Fuzhou","c":"中国","g":"东亚"},{"z":"温哥华港","e":"Port of Vancouver","c":"加拿大","g":"北美"},{"z":"巴塞罗那港","e":"Port of Barcelona","c":"西班牙","g":"欧洲"},{"z":"佛山港","e":"Port of Foshan","c":"中国","g":"东亚"},{"z":"费利克斯托港","e":"Port of Felixstowe","c":"英国","g":"欧洲"},{"z":"墨尔本港","e":"Port of Melbourne","c":"澳大利亚","g":"大洋洲"},{"z":"仁川港","e":"Port of Incheon","c":"韩国","g":"东亚"},{"z":"达曼港","e":"Port of Dammam","c":"沙特阿拉伯","g":"中东"},{"z":"安姆巴利港","e":"Ambarli Port","c":"土耳其","g":"欧洲"},{"z":"吉大港","e":"Chittagong Port","c":"孟加拉国","g":"南亚"},{"z":"卡亚俄港","e":"Port of Callao","c":"秘鲁","g":"南美"},{"z":"洋浦港","e":"Yangpu Port","c":"中国","g":"东亚"},{"z":"弗吉尼亚港","e":"Port of Virginia","c":"美国","g":"北美"},{"z":"哈罗帕港","e":"HAROPA PORT","c":"法国","g":"欧洲"},{"z":"横滨港","e":"Port of Yokohama","c":"日本","g":"东亚"},{"z":"唐山港","e":"Port of Tangshan","c":"中国","g":"东亚"},{"z":"西雅图港","e":"Port of Seattle","c":"美国","g":"北美"},{"z":"塔科马港","e":"Port of Tacoma","c":"美国","g":"北美"},{"z":"伦敦港","e":"Port of London","c":"英国","g":"欧洲"},{"z":"热那亚港","e":"Port of Genoa","c":"意大利","g":"欧洲"},{"z":"马尔萨什洛克港","e":"Marsaxlokk Port","c":"马耳他","g":"欧洲"},{"z":"名古屋港","e":"Port of Nagoya","c":"日本","g":"东亚"},{"z":"格但斯克港","e":"Port of Gdańsk","c":"波兰","g":"欧洲"},{"z":"德班港","e":"Port of Durban","c":"南非","g":"非洲"},{"z":"神户港","e":"Port of Kobe","c":"日本","g":"东亚"},{"z":"瓜亚基尔港","e":"Port of Guayaquil","c":"厄瓜多尔","g":"南美"},{"z":"金斯敦港","e":"Port of Kingston","c":"牙买加","g":"南美"},{"z":"卡拉奇港","e":"Port of Karachi","c":"巴基斯坦","g":"南亚"},{"z":"拉萨罗卡德纳斯港","e":"Port of Lázaro Cárdenas","c":"墨西哥","g":"北美"},{"z":"豪尔费坎港","e":"Khor Fakkan Port","c":"阿联酋","g":"中东"},{"z":"悉尼港","e":"Port of Sydney","c":"澳大利亚","g":"大洋洲"},{"z":"亚历山大港","e":"Port of Alexandria","c":"埃及","g":"非洲"},{"z":"查尔斯顿港","e":"Port of Charleston","c":"美国","g":"北美"},{"z":"科贾埃利港","e":"Kocaeli Port","c":"土耳其","g":"欧洲"},{"z":"南通港","e":"Port of Nantong","c":"中国","g":"东亚"},{"z":"洛美港","e":"Port of Lomé","c":"多哥","g":"非洲"},{"z":"大阪港","e":"Port of Osaka","c":"日本","g":"东亚"},{"z":"特马港","e":"Port of Tema","c":"加纳","g":"非洲"},{"z":"阿巴斯港","e":"Bandar Abbas Port","c":"伊朗","g":"中东"},{"z":"奥克兰港","e":"Port of Oakland","c":"美国","g":"北美"},{"z":"泰基尔达港","e":"Tekirdağ Port","c":"土耳其","g":"欧洲"},{"z":"蒙巴萨港","e":"Port of Mombasa","c":"肯尼亚","g":"非洲"},{"z":"圣安东尼奥港","e":"Port of San Antonio","c":"智利","g":"南美"},{"z":"丽水光阳港","e":"Yeosu Gwangyang Port","c":"韩国","g":"东亚"},{"z":"奥克兰港","e":"Port of Auckland","c":"新西兰","g":"大洋洲"}];
+    var REGION_ORDER = ['东亚','东南亚','南亚','中东','欧洲','非洲','北美','南美','大洋洲'];
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function hl(s, q) {
+      var out = esc(s);
+      if (!q) return out;
+      var i = s.toLowerCase().indexOf(q.toLowerCase());
+      if (i < 0) return out;
+      return esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length));
+    }
+    function regionLabel(g) {
+      try {
+        var T = window.TP_I18N;
+        if (T && T.getLang && T.getLang() === 'en' && T.dict && T.dict.en) {
+          var k = { '东亚':'portdir_rg_ea','东南亚':'portdir_rg_sea','南亚':'portdir_rg_sa','中东':'portdir_rg_me','欧洲':'portdir_rg_eu','非洲':'portdir_rg_af','北美':'portdir_rg_na','南美':'portdir_rg_sam','大洋洲':'portdir_rg_oc' }[g];
+          if (k && T.dict.en[k]) return T.dict.en[k];
+        }
+      } catch (e) {}
+      return g;
+    }
+    function countryLabel(c) {
+      try {
+        var T = window.TP_I18N;
+        if (T && T.getLang && T.getLang() === 'en' && T.dict && T.dict.en && T.dict.en['portdir_c_' + c]) {
+          return T.dict.en['portdir_c_' + c];
+        }
+      } catch (e) {}
+      return c;
+    }
+
+    var qEl = document.getElementById('q');
+    var regionSel = document.getElementById('regionSel');
+    var tbody = document.getElementById('tbody');
+    var cnt = document.getElementById('cnt');
+    var empty = document.getElementById('empty');
+
+    function render() {
+      var q = qEl.value.trim().toLowerCase();
+      var rg = regionSel.value;
+      var rows = PORTS.filter(function (r) {
+        if (rg && r.g !== rg) return false;
+        if (!q) return true;
+        return (r.z + ' ' + r.e + ' ' + r.c + ' ' + r.g).toLowerCase().indexOf(q) >= 0;
+      });
+      cnt.textContent = rows.length;
+      empty.hidden = rows.length > 0;
+      var out = [];
+      REGION_ORDER.forEach(function (g) {
+        var inGroup = rows.filter(function (r) { return r.g === g; });
+        if (!inGroup.length) return;
+        out.push('<tr class="dir-group-row"><td colspan="4">' + esc(regionLabel(g)) + '</td></tr>');
+        inGroup.forEach(function (r) {
+          out.push('<tr>' +
+            '<td class="dir-zh">' + hl(r.z, q) + '</td>' +
+            '<td class="dir-en">' + hl(r.e, q) + '</td>' +
+            '<td class="dir-country">' + hl(countryLabel(r.c), q) + '</td>' +
+            '<td class="dir-country">' + esc(regionLabel(r.g)) + '</td>' +
+            '</tr>');
+        });
+      });
+      tbody.innerHTML = out.join('');
+    }
+    qEl.addEventListener('input', render);
+    regionSel.addEventListener('change', render);
+    window.addEventListener('tp:langchange', render);
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.lang-btn');
+      if (b) setTimeout(render, 50);
+    });
+    render();
+  </script>
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

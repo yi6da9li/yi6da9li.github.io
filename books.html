@@ -7,39 +7,45 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title data-i18n-title="title_books">潮汐漫读 | 航运派 · Trans Pi</title>
+  <meta name="description" content="潮汐漫读，航运人的书单自留地，收录集装箱革命、全球海运图景、航运先驱传记等行业经典，并纳入人文、历史与科幻佳作，助你在业务之外拓宽视野、读懂航运背后的人与时代。" />
+  <link rel="canonical" href="https://www.transpi.cn/books.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=tidebooks5-20261101" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
   <link rel="stylesheet" href="article.css?v=booksdetail-20261101" />
-  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261024" />
-  <script src="assets/i18n.js?v=i18n4-20261024" defer></script>
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
 <!-- 导航栏 -->
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" /><span data-i18n="brand_nav">航运派</span></div>
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
 <div class="nav-actions">
-            <input type="checkbox" id="navToggle" class="nav-toggle-cb" />
         <div class="lang-switch" role="group" aria-label="Language / 语言">
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <label for="navToggle" class="nav-toggle" aria-label="展开导航菜单"><span></span><span></span><span></span></label>
-        <div class="nav-links">
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
         <a href="about.html" data-i18n="nav_about">关于</a>
         <a href="index.html#about" data-i18n="nav_column">专栏</a>
-        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
       </div>
       </div>
     </div>
   </nav>
 
   <!-- 潮汐漫读 -->
-  <section class="article-list">
+  <section class="article-list" id="main" tabindex="-1">
     <div class="container article-list-inner">
       <a class="article-list-back" href="index.html#books" data-i18n="back_home">← 返回首页</a>
       <span class="eyebrow">READING LIST</span>
@@ -187,6 +193,39 @@
           <p class="book-title-sub">艺术的故事</p>
           <div class="book-author">E.H. 贡布里希（E.H. Gombrich）</div>
           <p class="article-item-excerpt">贡布里希的传世经典，自 1950 年初版以来被译成三十多种语言、畅销逾半个世纪，被誉为艺术史入门的「圣经」。它用清晰平易的语言，从史前的洞穴壁画一路讲到二十世纪实验艺术，告诉读者：艺术史不是名作与大师的罗列，而是「各种传统不断迂回、不断改变的历史」。想真正看懂一幅画，不妨从这一本开始。</p>
+        </div>
+      </div>
+
+      <div class="book-item" id="understanding-business">
+        <div class="book-cover">认识<br />商业</div>
+        <div class="book-body">
+          <div class="article-item-cat">商业通识 · 入门经典</div>
+          <h2 class="article-item-title">认识商业</h2>
+          <p class="book-title-sub">Understanding Business</p>
+          <div class="book-author">威廉·尼克尔斯、吉姆·麦克休、苏珊·麦克休（William G. Nickels · James M. McHugh · Susan M. McHugh）</div>
+          <p class="article-item-excerpt">美国高校长销三十余年的商业入门教科书，被全球数百所院校列作企业管理课程必选教材，累计销量逾三百万册。三位作者以一线教学实践不断打磨，把商业环境、求职创业、管理、人力资源、营销、财务、融资等板块，借全球企业与企业家的真实案例娓娓道来。它不教你某一招一式，而是帮你搭起一张理解「商业世界如何运转」的整体地图——无论你是职场新人、创业者，还是想看清身边经济现象的普通读者，都能从中受益。</p>
+        </div>
+      </div>
+
+      <div class="book-item" id="neither-here-nor-there">
+        <div class="book-cover">Neither<br />Here</div>
+        <div class="book-body">
+          <div class="article-item-cat">旅行文学 · 游记</div>
+          <h2 class="article-item-title book-title-en">Neither Here nor There</h2>
+          <p class="book-title-sub">欧洲在发酵 · 东西莫辨逛欧洲（Travels in Europe）</p>
+          <div class="book-author">比尔·布莱森（Bill Bryson）</div>
+          <p class="article-item-excerpt">布莱森在青年时曾背着行囊横穿欧洲，二十多年后，他带着一副被岁月磨得尖刻又幽默的眼光故地重游：从挪威北角一路向南，穿行法国、德国、意大利、瑞士、奥地利，直至亚欧交界的伊斯坦布尔。他坦白得近乎刻薄、又诙谐到让人捧腹，把每个国家的荒诞与可爱一并写进书里。《泰晤士报》称他为「活在世上的最有趣的旅游文学作家」——读它不为做功课，只为在别人的狼狈与惊叹里，重新爱上出发这件事。</p>
+        </div>
+      </div>
+
+      <div class="book-item" id="exhalation">
+        <div class="book-cover">呼吸</div>
+        <div class="book-body">
+          <div class="article-item-cat">科幻小说 · 短篇小说集</div>
+          <h2 class="article-item-title">呼吸</h2>
+          <p class="book-title-sub">Exhalation: Stories</p>
+          <div class="book-author">特德·姜（Ted Chiang）</div>
+          <p class="article-item-excerpt">特德·姜自《你一生的故事》（《降临》原著）之后最重要的结集，收录 2007–2019 年的九篇短篇：从思考熵增宇宙的同名作，到自由意志、记忆、平行世界与人工智能。这位以「低产高质」闻名的美籍华裔作家，出道三十余年只写了十余个故事，却四获雨果奖、四获星云奖，被称作「thinky sci-fi」——每一篇都不靠奇观堆砌，而是把一个哲学命题推到极致。翻开它，像是有人在你耳边平静地提出一个让你久久无法释怀的问题。</p>
         </div>
       </div>
 

@@ -7,40 +7,46 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title data-i18n-title="title_about">关于航运派 · William | 国际航运物流专家</title>
+  <meta name="description" content="关于航运派 William，国际航运物流专家，深耕美线货代与供应链多年，长期分享港口动态、美国海关政策解读与货代实操经验，助你读懂行业变化、掌握一线操作方法与安全要点。" />
+  <link rel="canonical" href="https://www.transpi.cn/about.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=clean-20261018" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
   <link rel="stylesheet" href="about-page.css?v=brand-qr-20261020" />
-  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261024" />
-  <script src="assets/i18n.js?v=i18n4-20261024" defer></script>
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
 
   <!-- 导航栏 -->
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" /><span data-i18n="brand_nav">航运派</span></div>
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
 <div class="nav-actions">
-            <input type="checkbox" id="navToggle" class="nav-toggle-cb" />
         <div class="lang-switch" role="group" aria-label="Language / 语言">
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <label for="navToggle" class="nav-toggle" aria-label="展开导航菜单"><span></span><span></span><span></span></label>
-        <div class="nav-links">
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
         <a href="about.html" class="is-active" data-i18n="nav_about">关于</a>
         <a href="index.html#about" data-i18n="nav_column">专栏</a>
-        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
       </div>
       </div>
     </div>
   </nav>
 
   <!-- 关于页 Hero -->
-  <header class="about-hero">
+  <header class="about-hero" id="main" tabindex="-1">
     <div class="container">
       <span class="eyebrow">ABOUT</span>
       <h1 class="about-hero-title" data-i18n="about_hero_title">航运派 · William</h1>
@@ -74,7 +80,7 @@
         <!-- 品牌二维码 -->
         <aside class="brand-qr">
           <div class="brand-qr-frame">
-            <img src="assets/qrcode-gh.jpg" alt="航运派 微信公众号二维码" width="258" height="258" loading="lazy" />
+            <img src="assets/qrcode-gh.jpg" alt="航运派 微信公众号二维码" width="258" height="258" loading="lazy" decoding="async" />
           </div>
           <p class="brand-qr-title" data-i18n="about_qr_title">微信扫码 · 关注「航运派」</p>
           <p class="brand-qr-sub" data-i18n-html="about_qr_sub">公众号同步更新<br />航运洞察与实操笔记</p>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>信用证上真的不能出现小写字母吗？ | 航运派 · Trans Pi</title>
+  <meta name="description" content="航运派知识库，回应信用证能否出现小写字母的疑问，从报文字段格式讲起，解释行业习惯全大写的原因与实际影响，并给出日常审单应对，助你减少格式争议、避免不符点。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-lc-lowercase.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=imo-article-20261001" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="article-knowledge-list.html" data-i18n="back_knowledge">← 返回 · 航运知识库</a>
+      <span class="eyebrow" data-i18n="eyebrow_knowledge">航运知识库</span>
+      <h1 class="article-title">信用证上真的不能出现小写字母吗？</h1>
+      <div class="article-meta">航运派威廉 · 2026-10-23</div>
+      <p class="article-lede">传递资讯，更传递价值。大家好，我是航运派威廉。和跟单、做单证或者跟银行结算打交道的朋友，估计不少人都听过这样一条"铁律"："信用证上的内容千万不能用小写！不管是货物描述、型号还是地址，必须全大写，不然系统报错或者被开证行找茬算不符点！"是不是耳熟能详，甚至拿到一个含小写字母的信用证，你可能翻来覆去还要查一查这个开证行是不是一个"野鸡银行"。那信用证上到底能不能出现小写字母呢？请各位看官往下看。</p>
+
+      <h2>答案是：技术上完全没问题</h2>
+      <p>我们常见的电开信用证大多是通过 SWIFT 系统的 MT 700（开立跟单信用证）格式发出的。SWIFT 对信用证报文中的每一个字段（Tag）都有严格的格式定义，详细规定了每个位置可以填入什么类型的字符。比如说：</p>
+      <ul>
+        <li><strong>a 代表纯大写字母</strong>，n 代表纯数字。</li>
+        <li><strong>但有一个很关键的代码 x。</strong>SWIFT 官方规范对它的定义非常直接——"upper and lower case allowed"，翻译过来就是：明确支持大写和小写字母。也就是说，只要信用证某个栏位的格式要求里带有 x（比如 24x、16x、4*35x 这类），从系统校验的角度来看，你敲小写字母是完全合法合规的，系统根本不会报错。</li>
+      </ul>
+      <p>像我们常见的 Tag 20（信用证号）、Tag 39C（附加金额）、Tag 42M / 42P（付款明细），甚至 Tag 44D（装运期限），格式里都带 x，理论上都是能容纳小写字母的。</p>
+      <p>当然，也不是所有地方都能乱用。比如 Tag 32B（币种和金额）里的币种代码（像 USD、EUR），规范里死死限定了必须是固定大写字母 3!a15d，这种地方你要是弄个小写，系统是真的过不去。</p>
+
+      <h2>那为什么全行业都习惯用大写？</h2>
+      <p>既然系统支持，为什么老单证和银行审单员还要死磕"必须全大写"呢？这主要是几个历史和实操留下的"后遗症"：</p>
+
+      <h3>1. 老一辈电传时代留下的习惯</h3>
+      <p>在 SWIFT 还没普及的年代，银行做结算全靠电传（Telex）。那会儿的打印机和传输设备比较落后，根本没有小写键盘，全盘都是大写。这个习惯一代代传下来，就成了大家嘴里的"惯例"。</p>
+
+      <h3>2. 怕系统兼容性出差错</h3>
+      <p>SWIFT 核心系统虽然支持小写，但全球那么多家银行，各自用的内部业务系统新旧不一。有些老旧系统在导出或者打印纸质版信用证时，遇到小写字母可能会乱码。为了保险，银行干脆一律按大写录入。</p>
+
+      <h3>3. 规避"严格相符"的争议</h3>
+      <p>单证员最怕的就是不符点。如果信用证上写了个小写的商品型号（比如 iPhone 15 pro），你在开商业发票的时候一不小心打成了全大写 IPHONE 15 PRO，遇上个挑剔的审单员，非要说你单证不符，到时候扯皮的成本太高了。</p>
+
+      <h2>实际工作中，我们该怎么应对？</h2>
+      <p>知道了底层的真相，我们在日常做单和跟单时心里就有底了：</p>
+
+      <h3>收到带小写字母的信用证，不用慌</h3>
+      <p>如果收到的 MT 700 报文里，货物描述或者附加条款里出现了小写，只要报文能正常开出来到你手里，就说明它已经通过了 SWIFT 的格式校验。完全没必要折腾着去让开证行发改证（Amendment）。</p>
+
+      <h3>做单据时，遵从"照抄"原则</h3>
+      <p>做发票、箱单、提单时，信用证上怎么写的，你就怎么抄。信用证用了小写，你的单据上就跟着用小写，做到绝对的"照单打字"，开证行就挑不出任何毛病。</p>
+
+      <h3>开证申请时，依然建议优先大写</h3>
+      <p>如果你是去银行申请开证，自由文本描述部分虽然可以输小写，但为了防止接收行（通知行）那边的系统出现兼容问题，主动使用大写依然是最稳妥、最顺畅的选择。</p>
+
+      <blockquote>
+        <p>"信用证绝对不能用小写"只是一条为了保险而延用至今的行业习惯，并不是什么技术上的死命令。</p>
+      </blockquote>
+
+      <p>今天的分享就到这里，航运派威廉为大家带来最新，最快的航运信息以及货代实操。大伙儿有什么想看的内容也可以在文章下评论区留言。</p>
+      <p><strong>观市场热点，学实操干货，知行业风向，就看航运派。</strong></p>
+
+      <div class="related">
+        <div class="related-title">看了今天的文章，你可能还会喜欢</div>
+        <a class="related-card" href="article-letter-of-credit.html">
+          <span class="related-cat">航运知识体系</span>
+          <span class="related-name">读完此文你也可以看懂和审核信用证</span>
+        </a>
+        <a class="related-card" href="article-knowledge-list.html">
+          <span class="related-cat">航运知识体系</span>
+          <span class="related-name">返回航运知识体系专栏列表</span>
+        </a>
+      </div>
+
+      <div class="disclaimer">
+        本公众号专注全球航运、货代物流、全链路供应链资讯分享、同行交流。多数内容来自公开行业资讯、市场统计数据与产业实时动态，仅代表作者个人行业见解，不提供任何投资、交易及商业决策参考。国际贸易、航运行情、全球供应链变化极大，相关分析观点具备时效性与片面性，建议读者结合自身需求独立甄别，警惕各类市场风险。账号内容仅限行业学习交流，不开展互联网新闻采编发布业务。
+      </div>
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+</body>
+</html>

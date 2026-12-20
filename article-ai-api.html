@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>第一次接入 API：一张写给普通人的困惑地图 | 航运派</title>
+  <meta name="description" content="航运派 AI 拾光阁科普，写给普通人的第一次接入 API 困惑地图，用通俗语言走通接口地址、API Key、模型名等关键参数，附 Kimi 接入步骤，非程序员也能看懂并动手完成首次调用，少走弯路。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ai-api.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=port-w43-article-20261114" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+  <style>
+    .article code {
+      font-family: "Inter Tight", Consolas, Monaco, monospace;
+      font-size: .92em;
+      background: rgba(212, 175, 55, .12);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    .article blockquote.note {
+      margin: 24px 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      background: rgba(212, 175, 55, .08);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-gray-light);
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <span class="eyebrow">AI 拾光阁</span>
+      <h1 class="article-title">第一次接入 API：一张写给普通人的「困惑地图」</h1>
+      <div class="article-meta">航运派威廉 · 2026-11-17 · 阅读约 10 分钟</div>
+      <p class="article-lede">不少老师、同行与朋友，已经在网页里用 AI 用得很顺手，却在一看到"接入 API"四个字时停住了——那好像是程序员的世界，是满屏英文报错、是看不懂的参数、是一不小心就扣钱的黑洞。其实，API 并没有那么远。这篇不谈高深原理，只陪你走一遍第一次接入的路，把路上会遇到的困惑一个个摆出来，看一看，心里就有底了。文中还以 Kimi 为例，给了一份"把 API 接入 WorkBuddy"的照着做清单——从申请密钥到在软件里用起来，你可以直接抄作业。不必一次学会，先看清路，再迈第一步。</p>
+
+      <h2>一、认知关：API 到底是什么，和我有什么关系？</h2>
+      <p>第一次听说 API，多数人的第一个念头是：<strong>"我在网页里不是已经能用 AI 了吗？为什么还要'接入'？"</strong> 这个问题，恰恰是理解 API 的钥匙。</p>
+      <p>用一个比喻：<strong>网页版 AI 像去餐厅点菜</strong>——你坐下来，照着菜单点，菜端上来，你吃，结束。<strong>API 则像买回了食材和灶台</strong>——你得自己决定怎么搭配、什么时候开火、做出来端给谁。餐厅省事，但只能按它给的菜单吃；自己开火麻烦一点，却能把它融进你自己的厨房，天天做、批量做、按你的口味做。</p>
+      <p>所以：</p>
+      <ul>
+        <li><strong>网页版</strong>适合"我想问一句、聊一聊"，一次性、手动、人盯着；</li>
+        <li><strong>API</strong>适合"我想让 AI 变成我工具里的一个零件"——比如让表格自动填摘要、让客户消息自动回复、让一批文档一夜之间全部整理好。它把 AI 的能力，从"你去找它"变成"它来帮你干活"。</li>
+      </ul>
+      <p>想清楚这一层，你就知道 API 不是"更高级的玩具"，而是"把 AI 请进自己工作流"的通道。至于<strong>"我不会写代码，是不是就没戏了"</strong>——先别急着下结论。后面那节"照着做"就会带你<strong>全程图形界面、不写一行代码</strong>，把 Kimi 接进 WorkBuddy；第五节还会给你更多"不写代码也能接"的路。这一关真正要过的，不是技术，是那点"我不行"的心理门槛。</p>
+
+      <h2>二、黑话关：那些"每个字都认识"的词</h2>
+      <p>API 的世界里有一串词，看着唬人，其实拆开都很好懂。第一次接入前，先把这几张"名片"认一认，后面看文档就不再是天书：</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>词</th><th>人话解释</th><th>一个比方</th></tr></thead>
+        <tbody>
+          <tr><td><strong>API / 接口</strong></td><td>程序和程序之间"说话的规矩"：你按格式问，它按格式答</td><td>像餐厅的"点单窗口"，你说暗号，它出餐</td></tr>
+          <tr><td><strong>模型（Model）</strong></td><td>背后真正干活的那个 AI 大脑，如 GPT、DeepSeek、通义千问</td><td>像不同的厨师，手艺和价格各不同</td></tr>
+          <tr><td><strong>Key / API Key（密钥）</strong></td><td>你的"身份证 + 门禁卡"，证明"是我这个账号在调用"</td><td>像银行卡密码，<strong>谁拿到都能替你花钱</strong></td></tr>
+          <tr><td><strong>Token（令牌）</strong></td><td>AI 读写文字的"计数单位"，收费和长度都按它算</td><td>像出租车的"里程数"，走得越远越贵</td></tr>
+          <tr><td><strong>SDK</strong></td><td>平台打包好的"工具箱"，让你少写几行代码就能调用</td><td>像买电器送的"安装套件"</td></tr>
+          <tr><td><strong>参数（Parameter）</strong></td><td>调用时可调的旋钮，比如"回答要多长""要多有创意"</td><td>像洗衣机上的"模式 / 温度"旋钮</td></tr>
+          <tr><td><strong>Endpoint（端点）</strong></td><td>你把请求发过去的那个"网址"</td><td>像快递的"收货地址"</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>不必背下来。看文档时遇到哪一个，回来查一眼就行——<strong>高手不是天生认得所有词，只是习惯了查</strong>。</p>
+
+      <h2>三、准备关：动手前先要搞定的四件事</h2>
+      <p>真正敲第一行代码之前，有四件事会挡在门口。很多人不是倒在技术，而是倒在这些"准备"上。</p>
+      <p><strong>1. 选哪家？国内还是国外。</strong><br>这是第一道选择题。国外的 OpenAI 能力领先、生态成熟，但注册、实名、境外支付（信用卡、外币）对普通人都是坎；国内的 DeepSeek、通义千问、豆包、智谱、Kimi 等，中文好、注册方便、支持人民币支付，对新手更友好。<strong>建议：第一次从国内平台起步</strong>，先把"跑通"这件事做成，再谈别的。</p>
+      <p><strong>2. 去哪申请、怎么找到入口。</strong><br>每家都有"开发者平台 / 开放平台"，注册、实名认证后，在控制台里找到"创建 API Key"。第一次找入口可能要花十几分钟——这很正常，人人如此。（嫌抽象？下一节就以 Kimi 为例，带你一步一步走完，并最终把它接入 WorkBuddy。）</p>
+      <p><strong>3. Key 比密码还重要。</strong><br>这是最容易被忽视、后果最严重的一点。Key 一旦泄露到网上（比如不小心传到了公开的代码仓库、截图发到了群里），别人就能拿它冒用你的账号、刷走你的额度。<strong>三条铁律</strong>：不要写进公开文件、不要发在聊天群里、尽量给 Key 设额度和使用范围。把它当成银行卡密码对待，就不容易出错。</p>
+      <p><strong>4. 钱的问题：要不要花、花多少。</strong><br>几乎所有平台都有<strong>免费额度或试用额度</strong>，足够你学习和跑通第一个程序。按 Token 计费是主流——用多少算多少。新手最担心"一不小心欠费"，其实可以这样防：设置<strong>月度消费上限 / 额度提醒</strong>，先用免费额度练手，跑通后再决定是否充钱。<strong>以各家官网当前说明为准</strong>，费率会调整，别凭旧印象下判断。</p>
+
+      <h2>三·补：照着做——把 Kimi 的 API 接入 WorkBuddy</h2>
+      <p>前面说的是道理，这一节说"手把手"。国内平台里，Kimi（月之暗面）中文好、申请方便；WorkBuddy 是一款能直接操作电脑、帮你干活的 AI 工作台，它支持把自己的模型 API 接进去。把两者连起来，你就能用自己申请的 Kimi 额度，让 WorkBuddy 替你写文档、做分析。全程图形界面，<strong>不用写一行代码</strong>。信息核对于 2026 年 11 月，界面和价格可能更新，<strong>以官网当前页面为准</strong>。</p>
+
+      <h3>第 0 步：分清两个网站，别走错门</h3>
+      <p>Kimi 有两个入口，第一次最容易搞混：</p>
+      <ul>
+        <li><strong>聊天用</strong>：<code>kimi.com</code>——就是你平时和 AI 对话的网页；</li>
+        <li><strong>申请 API 用</strong>：<code>platform.kimi.com</code>——开发者开放平台，Key 要来这里申请。</li>
+      </ul>
+      <p>记住一句话：<strong>聊天在一个网站，申请钥匙在另一个网站</strong>。</p>
+
+      <h3>第 1 步：注册并登录开放平台</h3>
+      <p>打开 <code>platform.kimi.com</code>，用手机号注册、登录。按页面提示完成验证即可。这一步和注册普通网站差不多，几分钟就能搞定。</p>
+
+      <h3>第 2 步：确认余额——先看看有没有赠送额度</h3>
+      <p>API 是按用量扣费的，账户里得有钱（余额）才能真正调用。在控制台找到<strong>充值 / 余额</strong>入口看一眼：</p>
+      <ul>
+        <li>平台常为新账号准备<strong>赠送额度（试用金）</strong>，先看看有没有；</li>
+        <li>扣费时通常<strong>优先扣赠送额度</strong>，用完再扣充值余额；</li>
+        <li>想长期用，可以用人民币小额充值。第一次学习，先用赠送额度跑通就好。</li>
+      </ul>
+      <blockquote class="note">小提醒：Key 建好后如果调用报错"余额不足"，多半就是这一步没做——不是配置错了，是账户里没钱。</blockquote>
+
+      <h3>第 3 步：创建 API Key——全程最重要的一步</h3>
+      <p>在控制台找到 <strong>API Keys（API 密钥）</strong> 页面（官方直达：<code>platform.kimi.com/console/api-keys</code>），点"创建"，起个好记的名字（比如 <code>workbuddy-kimi</code>），然后<strong>立刻复制那串密钥</strong>。</p>
+      <p>为什么强调"立刻"？因为<strong>完整的 Key 通常只显示这一次</strong>，关掉页面可能就再也看不到了。丢了只能删掉重建。</p>
+      <p>保存 Key 的好习惯：</p>
+      <ul>
+        <li>存到一个只有你自己能看到的地方（如密码管理器、本地笔记）；</li>
+        <li><strong>不要</strong>写进会上传到网盘/代码仓库的文件；</li>
+        <li><strong>不要</strong>截图发到群里——截图泄露是新手最常见的翻车方式。</li>
+      </ul>
+
+      <h3>第 4 步：认清三个"填进去"的参数</h3>
+      <p>接下来在 WorkBuddy 里配置，会让你填三项。它们其实就是前面说的那三个词，照下面填即可：</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>要填的</th><th>填什么</th><th>对应黑话</th><th>人话说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>接口地址 / Endpoint</strong></td><td><code>https://api.moonshot.cn/v1</code></td><td>base_url</td><td>请求的"总地址"</td></tr>
+          <tr><td><strong>API Key</strong></td><td>第 3 步复制的那串</td><td>api_key</td><td>你的"门禁卡"</td></tr>
+          <tr><td><strong>模型名称</strong></td><td><code>kimi-k3.1-pro</code></td><td>model</td><td>选哪个"厨师"</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <blockquote class="note">一个容易踩的坑：这里 Kimi 的接口地址<strong>要带 <code>/v1</code></strong>（<code>https://api.moonshot.cn/v1</code>）。它和上一节提到的 DeepSeek 正好相反——DeepSeek 官方写作不带 <code>/v1</code>。<strong>每家规矩不同，别照抄别家的写法，照自己这家的官方文档填最稳妥。</strong>（核实于 2026 年 11 月）</blockquote>
+
+      <h3>第 5 步：在 WorkBuddy 里添加 Kimi 模型</h3>
+      <p>打开 WorkBuddy，进入<strong>设置 → 模型</strong>（或在对话界面的模型选择器里点"+ 添加模型 / 配置自定义模型"），按下面操作：</p>
+      <ol>
+        <li>点 <strong>添加模型</strong>，在供应商里选 <strong>自定义 / Custom</strong>；</li>
+        <li><strong>接口地址（URL）</strong>：填 <code>https://api.moonshot.cn/v1</code>（WorkBuddy 默认会按标准的 <code>/chat/completions</code> 路径自动补全，一般不用改）；</li>
+        <li><strong>API Key</strong>：粘贴第 3 步复制的那串；</li>
+        <li><strong>模型名称</strong>：填 <code>kimi-k3.1-pro</code>；</li>
+        <li>点<strong>保存</strong>。</li>
+      </ol>
+      <p>关于安全，官方有明确说明：<strong>这些配置（含 API Key）只保存在你本机的 <code>models.json</code> 文件里，不会上传到云端</strong>；使用时 WorkBuddy 只做"通信链路"，把你的话转发给 Kimi，回答由 Kimi 直接返回。另外要心里有数：<strong>自定义模型产生的费用（Token 等），是你直接付给 Kimi 的</strong>，WorkBuddy 不代收。</p>
+
+      <h3>第 6 步：切换过去，说第一句话</h3>
+      <p>回到对话界面，在模型选择器里选刚加好的 Kimi 模型，问它一句"用一句话解释什么是 API"。看到它回答了——<strong>你就成功了</strong>。这一刻，比想象中值得高兴。</p>
+
+      <h3>把这一节浓缩成一张清单</h3>
+      <ol>
+        <li>记住两个网址：聊天 <code>kimi.com</code>，申请 <code>platform.kimi.com</code>；</li>
+        <li>登录开放平台 → 看余额（有赠送先用）；</li>
+        <li>API Keys 页面创建 Key → <strong>立刻复制、妥善保存</strong>；</li>
+        <li>备好三个参数：接口地址 <code>https://api.moonshot.cn/v1</code>、API Key、模型名 <code>kimi-k3.1-pro</code>；</li>
+        <li>WorkBuddy 里：<strong>设置 → 模型 → 添加模型 → 自定义</strong>，填三项 → 保存；</li>
+        <li>对话界面切到该模型，问一句话，有回答即成功。</li>
+      </ol>
+
+      <h2>四、动手关：第一次调用，从"跑通"到"看懂"</h2>
+      <p>准备好 Key，就到了最激动也最容易受挫的一步：发出你的第一个请求。</p>
+      <p><strong>1. 第一个程序跑不通、报错怎么办。</strong><br>几乎所有教程都会让你"复制这段代码，填上 Key，运行"。第一次十有八九会报错——Key 没填对、环境没装好、网络不通……满屏英文报错看着吓人，但<strong>报错不是失败，是 AI 在告诉你它卡在哪</strong>。把报错信息原样复制去搜，或贴给 AI 自己问它"这是什么意思、怎么解决"，绝大多数问题前人都遇到过。第一次"跑通"的那一刻，往往就是你最有成就感的时刻。</p>
+      <p><strong>2. 参数怎么调。</strong><br>跑通之后，你会看到 <code>temperature</code>、<code>max_tokens</code>、<code>model</code> 这些旋钮。不用一下子全懂，先记住最常用的两个：<code>model</code> 是选哪个大脑，<code>max_tokens</code> 是限制它最多说多少字；<code>temperature</code> 控制"随机性"，数值低更稳、高更有创意。先用默认值，跑顺了再一个一个试。</p>
+      <p><strong>3. 为什么网页里好用的提示词，到 API 里就"变笨"了。</strong><br>这是非常普遍的困惑。原因往往不是模型变了，而是<strong>写法变了</strong>：API 里通常要区分"系统消息（system）"和"用户消息（user）"——前者定角色和规矩，后者是你真正问的话。网页帮你偷偷做了这层包装，API 则要你自己说清楚。把"你是一位耐心的老师，请用简单的话解释……"放进 system，效果常常立刻就不一样。</p>
+      <p><strong>4. 返回的一堆符号怎么读。</strong><br>API 返回的结果通常是一段 <strong>JSON</strong>——看起来像 <code>{ "content": "你好" }</code> 这样的"带标签的文字"。别怕，它只是"结构化的回信"：你要的那段回答，就藏在某个字段（如 <code>content</code>）里。学会取出这一个字段，你就已经能拿到 AI 的回答了。</p>
+
+      <h2>五、稳定与落地关：跑通之后的新问题</h2>
+      <p>能跑通，只是起点。真正用起来，还会遇到几个"成长中的烦恼"：</p>
+      <ul>
+        <li><strong>限流与报错（429）</strong>：调用太快太多，平台会请你"慢一点"。办法是加个"重试 + 等待"，别一窝蜂地请求。</li>
+        <li><strong>超时与网络</strong>：偶尔失败很正常，做好"失败重试"和友好提示，别让程序一出错就崩。</li>
+        <li><strong>长文本装不下</strong>：模型有"上下文长度"上限，一本厚书塞不进去。常见做法是把长文<strong>切成小块</strong>分别处理，或只把相关片段喂给它（这就是常说的 RAG 思路）。</li>
+        <li><strong>费用控制</strong>：调用量一大，Token 费用会悄悄涨。留意用量、设上限、给不必要的长输出"踩刹车"。</li>
+        <li><strong>数据隐私</strong>：你发给 API 的内容会被拿去训练吗？这是很多单位和客户最关心的。<strong>选平台时看清它的数据政策</strong>，敏感信息（客户名单、合同、病历）要么脱敏、要么选承诺"不用于训练 / 可私有部署"的方案。</li>
+        <li><strong>有没有"不写代码"的捷径？——有。</strong> 如果写代码不是你的目标，只是想让 AI 帮你干活，那么像 <strong>Coze（扣子）、Dify、n8n</strong> 这类可视化工具，以及飞书多维表格、企业微信等平台里内置的 AI 能力，能让你<strong>用拖拽和填写的方式</strong>把模型接进工作流。它们本质仍在调用 API，只是把复杂的部分藏了起来。对很多人来说，这才是"第一次接入 API"最合适的起点。</li>
+      </ul>
+
+      <h2>小结：给第一次接入的人</h2>
+      <p>回望这一路，那些困惑其实都有共同的形状——<strong>不是能力不够，而是陌生</strong>。陌生让人高估门槛、低估自己。</p>
+      <p>如果只留下几句话，我希望是这些：</p>
+      <ol>
+        <li><strong>先想清楚"我为什么要用"</strong>，再决定要不要接入；工具服务于目的，别为了追新而追新。</li>
+        <li><strong>从国内平台、免费额度、第一个"跑通"开始</strong>，把"做成一件小事"当作目标。</li>
+        <li><strong>Key 当密码、报错当朋友、文档当字典</strong>——这三样心态，能帮你跨过最初的大半坎。</li>
+        <li><strong>不必会写代码也能用上 AI</strong>：低代码工具已经把路铺到了门口。</li>
+        <li>最重要的一条：<strong>允许自己慢慢来</strong>。你不需要一次学会所有，先看清一张"困惑地图"，先迈出第一步，先拾起一束光。</li>
+      </ol>
+      <p>AI 拾光阁想做的，正是这样一盏灯：把零散的知识收成几条走得通的路，一程一程，陪你走。API 这条路，你已经看清了它的第一程。</p>
+
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+            <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+</body>
+</html>

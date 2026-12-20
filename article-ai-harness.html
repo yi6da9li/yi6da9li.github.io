@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>什么是 DeepSeek Harness：给大模型套上「马具」 | 航运派</title>
+  <meta name="description" content="航运派 AI 拾光阁科普，讲清 DeepSeek Harness 给大模型套上马具的核心思路、安装命令与插件生态，依据官方仓库逐项核对，助你判断它适合什么场景、如何快速上手试用并少踩几个坑。" />
+  <link rel="canonical" href="https://www.transpi.cn/article-ai-harness.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="article.css?v=port-w43-article-20261114" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
+  <style>
+    .article code {
+      font-family: "Inter Tight", Consolas, Monaco, monospace;
+      font-size: .92em;
+      background: rgba(212, 175, 55, .12);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    .article pre {
+      background: rgba(0, 0, 0, .25);
+      border: 1px solid #2a3a55;
+      border-radius: 8px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      margin: 22px 0;
+    }
+    .article pre code { background: none; color: var(--text); padding: 0; font-size: 13px; word-break: normal; }
+    .article blockquote.note {
+      margin: 24px 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      background: rgba(212, 175, 55, .08);
+      border-radius: 0 6px 6px 0;
+      color: var(--text-gray-light);
+      line-height: 1.9;
+    }
+    .article ol, .article ul { padding-left: 22px; margin: 16px 0; }
+    .article ol li, .article ul li { margin: 8px 0; line-height: 1.9; }
+    .article a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+    .article .source-list { font-size: 13px; line-height: 2; }
+    .article p.source-note { font-size: 13px; color: var(--text-gray); line-height: 1.8; margin: 16px 0 24px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+<!-- 导航栏 -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
+<div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
+        <a href="about.html" data-i18n="nav_about">关于</a>
+        <a href="index.html#about" data-i18n="nav_column">专栏</a>
+        <a href="index.html#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="index.html#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="index.html#books" data-i18n="nav_books">潮汐漫读</a>
+        <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
+      </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 文章主体 -->
+  <article class="article" id="main" tabindex="-1">
+    <div class="container article-inner">
+      <a class="article-back" href="index.html#lantern" data-i18n="back_lantern">← 返回 · AI 拾光阁</a>
+      <span class="eyebrow">AI 拾光阁</span>
+      <h1 class="article-title">什么是 DeepSeek Harness：给大模型套上「马具」</h1>
+      <div class="article-meta">航运派威廉 · 2026-11-25 · 阅读约 10 分钟</div>
+      <blockquote class="note">大模型像一匹马力强劲的马，但光有马力跑不了长途。它需要缰绳、鞍座、挽具，把力气引到该去的方向。DeepSeek 开源的这套「马具」，正是为了让 AI 从「会聊天」走向「会干活」。</blockquote>
+      <p class="source-note">信息核对于 2026 年 11 月 25 日。DeepSeek Harness 处于快速迭代的预览阶段，命令、插件与版本都可能变化，请以 <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">GitHub 官方仓库</a> 当前文档为准。</p>
+
+      <h2>一、先说结论：它不是模型，是「让模型干活的地方」</h2>
+      <p>第一次看到 DeepSeek Harness 这个名字，很容易把它当成 DeepSeek 新出的某个模型。其实不是。</p>
+      <p>官方给它的定义很简洁：<strong>DeepSeek Harness（简称 <code>dsh</code>）是 DeepSeek AI 开发的开源智能体框架（agent harness）</strong>。它本身不负责思考，思考仍然由模型完成；它负责的是模型之外的那一圈事——环境、工具、权限、记录、会话，以及让这些部件彼此协作的底座。</p>
+      <p>DeepSeek 官网用一道加法概括这个关系：</p>
+      <blockquote class="note"><strong>Agent = Model + Harness</strong></blockquote>
+      <p>模型是灵魂，Harness 让灵魂能看见环境、拿起工具，并在真实世界里持续把事情做下去。这就像一个人光有聪明还不够，还得有手、有工具、有工作台，才能把想法变成成品。</p>
+      <p>那么「Harness」这个词本身是什么意思？它原是软件测试领域的术语，直译是「夹具」，指的是把待测对象、输入、评判和结果收集组装到一起的承载框架。放到智能体语境里，它强调的是承载与约束：给模型提供隔离的运行环境、工具接入、权限管控和全程留痕，而不是替模型决定怎么想。</p>
+
+      <h2>二、一切皆插件：把电脑主板的思路搬进 AI</h2>
+      <p>如果只记住一句话，那就是官方仓库标题里的那句：<strong>Everything is a Plugin（一切皆插件）</strong>。</p>
+      <p>传统 Agent 框架常把循环逻辑、工具定义、安全校验、日志系统一股脑写进主流程。想改成别的玩法，就得大改源码。DeepSeek Harness 从设计上把底座和上层能力拆开：</p>
+      <ul>
+        <li><strong>Cordis 内核</strong>负责插件的挂载、卸载与依赖关系，它像一块主板，提供插槽和供电，但自己不生产能力；</li>
+        <li><strong>所有能力都是插件</strong>：模型、工具、技能、会话、沙箱、存储、循环、调度，乃至界面，都可以被替换或重新组合；</li>
+        <li><strong>不需要的能力可以直接不装</strong>，个人用户不必为用不上的企业级模块付出运行开销。</li>
+      </ul>
+      <p>这套设计背后有一篇论文，名为《A Programming Paradigm for Spatiotemporal Composability》（一种面向时空可组合性的编程范式）。名字听着抽象，落到产品上就是一句话：能力的边界由插件划定，组装方式由你决定。</p>
+      <p>打个比方：你买了一台电脑，CPU、内存、硬盘、显卡各司其职，接口是统一的。想剪视频就加一块显卡，想扩容就加一根内存，不必把整机重新买一遍。DeepSeek Harness 想做的，就是给智能体提供这样一套统一接口。</p>
+
+      <h2>三、拆开看看：它里面到底有什么</h2>
+      <p>官方架构文档列出了几个核心部件，理解它们，就理解了它的工作周期。</p>
+      <p><strong>会话（Session）是唯一的事实来源。</strong>每一次模型请求、每一轮工具调用、每一条输入输出，都会作为不可修改的事件追加进日志。文档里有一句很硬的规定：「Model-visible means logged」——凡是模型看得见的信息，都必须能从日志里还原出来。这相当于给智能体装了一台行车记录仪：事后能复盘，出问题能回退，需要审查时有据可查。</p>
+      <p><strong>工具（Tools）走受控执行（guarded execution）。</strong>工具注册在带作用域的注册表里，调用过程有统一的参数校验和执行管线。浏览器、代码沙箱、文件、数据库、第三方 API，都通过插件接入，格式统一，减少模型输出格式错乱带来的崩溃。</p>
+      <p><strong>Agent Loop 是默认驱动，但不是唯一选择。</strong>一次 step 等于「一次模型请求加上它调用的工具」，一次 turn 由若干 step 组成。框架内置了默认的循环驱动，同时保留接口，让不同的上层控制逻辑接进来。</p>
+      <p><strong>模型通过适配层接入。</strong>文档把模型适配做成一条 seam（接缝）：要接一家新模型，注册一个 adapter 即可。官方说明它不绑定自家模型，其他厂商的模型只要能接进推理接口，都可以放进这个底座里跑。</p>
+      <p>这些设计合起来，指向同一个气质：<strong>它不替你决定任务怎么做，但保证任务做的时候有规矩、有记录、有退路。</strong></p>
+
+      <h2>四、普通人能拿它做什么</h2>
+      <p>DeepSeek 官网列出的场景，其实离日常不远：</p>
+      <ul>
+        <li><strong>日常事务</strong>：整理文件、分析数据、起草文档、做幻灯片；</li>
+        <li><strong>写代码</strong>：读代码库、改 Bug、加功能、跑测试；</li>
+        <li><strong>查资料</strong>：搜集信息、核对事实、标注出处；</li>
+        <li><strong>后台任务</strong>：跑脚本、批量处理文件、跟踪进度；</li>
+        <li><strong>定时任务</strong>：比如「每周五下午五点，把本周项目笔记汇总成周报」；</li>
+        <li><strong>开发者工具</strong>：逐轮查看执行轨迹、工具参数、耗时，排查「它为什么这么做」。</li>
+      </ul>
+      <p>还有一项挺有意思的能力叫 Creator mode：你可以用对话描述需求，让它生成一个插件，然后装上、验证。官网给的例子是「帮我写一个悬浮的番茄钟插件」。</p>
+      <p>上手门槛不高，装好 Node.js 后一行命令即可：</p>
+      <pre><code>npx @deepseek-ai/dsh web</code></pre>
+      <p>默认会在 <code>http://127.0.0.1:3080</code> 打开 Web UI；加 <code>--no-open</code> 则只启动服务、不自动打开浏览器。想从源码跑，就是常规那一套：<code>git clone</code>、<code>pnpm install</code>、<code>pnpm run build</code>、<code>pnpm dsh web</code>。</p>
+      <p>需要提醒一句：官方仓库近期把 Node.js 的最低版本提到了 24.22.3，版本还在 <code>0.2.x-alpha</code> 阶段，动手前先看一眼当前 README。</p>
+
+      <h2>五、边界在哪：它不做什么</h2>
+      <p>了解一个工具不会做什么，往往比了解它会做什么更重要。</p>
+      <p><strong>它不是推理引擎。</strong>模型推理的加速、批处理、显存管理，仍由 vLLM、SGLang 这类运行时负责，Harness 只是调用推理接口，两者是并列层级。</p>
+      <p><strong>它不修改模型权重。</strong>所有工作都发生在推理侧，想改变模型本身的能力，要用微调框架，那是另一件事。</p>
+      <p><strong>它不替你写完整的闭环策略。</strong>它内置默认循环驱动，也把循环做成可替换的插件；但「发现问题、构造新用例、判断何时停止」这类策略，需要你自己写或接入相应插件。</p>
+      <p><strong>它不自带覆盖全领域的评测集，也不是全局任务调度器。</strong>评测打分、多任务分发、跨实例资源调度，属于另外的组件。</p>
+      <p>一句话：它是承载底座，不是万能机器人。<strong>把期望放在正确的位置上，才不会失望。</strong></p>
+
+      <h2>六、安全提醒：这一节请认真读</h2>
+      <p>这一节不是套话，而是官方 <code>SAFETY.zh.md</code> 的白纸黑字。</p>
+      <p>官方明确写着：DeepSeek Harness 是<strong>实验性的开发者预览软件，尚未接受安全审计，不得视为安全或可用于生产环境的软件</strong>。</p>
+      <p>它可以执行模型生成的代码与命令、加载第三方插件，并访问开放给它的网络、进程、凭据和文件。错误的模型输出、缺陷、配置错误、恶意输入或不可信插件，都可能损坏宿主计算机、修改或删除文件、泄露数据或凭据。</p>
+      <p>官方还特别强调：<strong>沙箱、审批提示与权限控制可以降低风险，但不保证隔离，也不能保证防止损害</strong>。即使限制被正确执行，也无法保护它已获准访问的资源。不要把 Harness 当作不可信工作负载唯一的安全措施。</p>
+      <p>官方给出的四条使用原则很朴素，也很值得照做：</p>
+      <ol>
+        <li>只授予所需的最小权限和访问范围；</li>
+        <li>优先在一次性虚拟机、容器或专用环境中运行；</li>
+        <li>备份它能访问到的文件；</li>
+        <li>检查插件、配置和待执行命令；除非接受风险，否则不要暴露敏感凭据或数据。</li>
+      </ol>
+      <p>软件按 MIT 许可证提供，不附带任何保证。热衷于尝鲜可以理解，但请在隔离环境里尝鲜。</p>
+
+      <h2>小结</h2>
+      <p>如果把这一年 AI 圈的新名词排个队，Harness 大概是最容易被误会的一个：听起来像模型，其实是承载模型的环境；听起来很技术，核心思路却很朴素，就是把每一块能力做成可以插拔的插件。</p>
+      <p>记住三句话就够了：</p>
+      <ul>
+        <li><strong>它是框架，不是模型</strong>；它管环境、工具、权限和记录，思考仍由模型完成。</li>
+        <li><strong>一切皆插件</strong>，模型、工具、沙箱、界面都能换，组装方式由你定。</li>
+        <li><strong>它还在预览期</strong>，能力诱人，但安全边界要自己守。</li>
+      </ul>
+      <p>工具的价值，从来不在名字有多新，而在于它能不能稳稳托住你想做的那件事。先看清边界，再动手试一试，就不算盲目追新。</p>
+
+      <h2>资料来源（均为官方一手资料，核对日期 2026-11-25）</h2>
+      <ul class="source-list">
+        <li>GitHub 官方仓库 README（中文版）：<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md" target="_blank" rel="noopener">https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md</a></li>
+        <li>架构文档：<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md" target="_blank" rel="noopener">https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md</a></li>
+        <li>安全说明（中文版）：<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.zh.md" target="_blank" rel="noopener">https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.zh.md</a></li>
+        <li>DeepSeek 官网产品介绍：<a href="https://deepseek.com/zh/harness" target="_blank" rel="noopener">https://deepseek.com/zh/harness</a></li>
+        <li>设计论文：<a href="https://arxiv.org/abs/2608.25512" target="_blank" rel="noopener">https://arxiv.org/abs/2608.25512</a></li>
+      </ul>
+
+    </div>
+  </article>
+
+  <!-- 页脚 -->
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

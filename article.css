@@ -126,6 +126,46 @@
 }
 .article blockquote p { color: var(--text-gray-light); }
 
+.article h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  margin: 32px 0 12px;
+}
+.article .table-scroll { width: 100%; overflow-x: auto; margin: 32px 0; }
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 15px;
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.article thead th {
+  background: rgba(212,175,55,0.12);
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.article tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  vertical-align: top;
+  color: var(--text-gray-light);
+}
+.article tbody tr:last-child td { border-bottom: none; }
+.article tbody td:first-child {
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.article tbody td strong { color: var(--white); }
+
 .article .disclaimer {
   margin-top: 56px;
   padding: 20px 24px;
