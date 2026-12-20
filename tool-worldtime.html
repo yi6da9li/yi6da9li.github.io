@@ -3,14 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>世界时间 · 航运派 Trans Pi</title>
-  <link rel="stylesheet" href="tool.css?v=worldtime-chi-20261020" />
+  <title data-i18n-title="title_tools_worldtime">世界时间 · 航运派 Trans Pi</title>
+  <meta name="description" content="航运派世界时间工具，汇集核心航运城市的实时本地时间，按大洲分组、每秒自动刷新，并覆盖澳大利亚与新西兰主要港口时区，助你跨时区沟通、约会议与算截关不再算错点。" />
+  <link rel="canonical" href="https://www.transpi.cn/tool-worldtime.html" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
+  <link rel="stylesheet" href="tool.css?v=transpi-tools-20261022" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
 </head>
 <body>
-  <div class="tool-page">
-    <a class="tool-back" href="index.html">← 返回 航运派 Trans Pi</a>
-    <h1 class="tool-h1">世界时间</h1>
-    <p class="tool-sub">核心航运城市实时本地时间对照，跨时区沟通、约会议、算截关不再算错点。每秒自动刷新。按大洲分组，同大洲依英文名首字母排列。</p>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
+  <div class="tool-page" id="main" tabindex="-1">
+    <div class="tool-topline">
+      <a class="tool-back" href="index.html" data-i18n="back_site">← 返回 航运派 Trans Pi</a>
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h1 class="tool-h1" data-i18n="toolh_worldtime">世界时间</h1>
+    <p class="tool-sub" data-i18n="toolsub_worldtime">核心航运城市实时本地时间对照，跨时区沟通、约会议、算截关不再算错点。每秒自动刷新。按大洲分组，同大洲依英文名首字母排列。</p>
     <div id="clocks"></div>
   </div>
 
@@ -35,6 +48,10 @@
       { name: '东京', en: 'Tokyo', tz: 'Asia/Tokyo' },
       { name: '吉隆坡', en: 'Kuala Lumpur', tz: 'Asia/Kuala_Lumpur' },
       { name: '雅加达', en: 'Jakarta', tz: 'Asia/Jakarta' },
+      { name: '悉尼', en: 'Sydney', tz: 'Australia/Sydney' },
+      { name: '奥克兰', en: 'Auckland', tz: 'Pacific/Auckland' },
+      { name: '珀斯', en: 'Perth', tz: 'Australia/Perth' },
+      { name: '阿德莱德', en: 'Adelaide', tz: 'Australia/Adelaide' },
       { name: '安特卫普港', en: 'Antwerp', tz: 'Europe/Brussels' },
       { name: '热那亚港', en: 'Genoa', tz: 'Europe/Rome' },
       { name: '勒阿弗尔港', en: 'Le Havre', tz: 'Europe/Paris' },
@@ -57,14 +74,18 @@
       { name: '圣彼得堡', en: 'Saint Petersburg', tz: 'Europe/Moscow' }
     ];
 
-    // 大洲显示顺序（东半球 → 西半球）：亚洲 → 欧洲 → 非洲 → 美洲
-    var continentOrder = ['Asia', 'Europe', 'Africa', 'America'];
-    var continentNames = { Asia: '亚洲', Europe: '欧洲', Africa: '非洲', America: '美洲' };
+    // 大洲显示顺序（东半球 → 西半球）：亚洲 → 大洋洲 → 欧洲 → 非洲 → 美洲
+    var continentOrder = ['Asia', 'Oceania', 'Europe', 'Africa', 'America'];
+    var continentNames = { Asia: '亚洲', Oceania: '大洋洲', Europe: '欧洲', Africa: '非洲', America: '美洲' };
+
+    // IANA 时区前缀 → 逻辑大洲（澳大利亚 Australia 与太平洋 Pacific 同归大洋洲）
+    var tzContinent = { Australia: 'Oceania', Pacific: 'Oceania' };
 
     // 按大洲分组，同大洲内按英文名首字母排序
     var groups = {};
     citiesRaw.forEach(function (c) {
-      var cont = c.tz.split('/')[0];
+      var prefix = c.tz.split('/')[0];
+      var cont = tzContinent[prefix] || prefix;
       (groups[cont] = groups[cont] || []).push(c);
     });
     Object.keys(groups).forEach(function (k) {
@@ -115,5 +136,26 @@
     tick();
     setInterval(tick, 1000);
   </script>
+  <footer class="footer" id="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" data-i18n="brand_footer">航运派</span>
+        <span class="footer-logo-en">Trans Pi</span>
+      </div>
+      <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
+      <div class="footer-divider"></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="foot_about">关于 William</a>
+        <a href="index.html#about" data-i18n="foot_subscribe">专栏订阅</a>
+        <a href="contact.html" data-i18n="foot_coop">商务合作</a>
+      </div>
+      <div class="footer-legal">
+        <p class="footer-copy" data-i18n="foot_copy">© 2026 航运派（Trans Pi）. 保留所有权利。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal1">本网站原创的文字、图表与版式设计之著作权均归「航运派」及其主理人William 所有；未经书面授权，不得以任何形式转载、摘编或用于商业用途。</p>
+        <p class="footer-legal-text" data-i18n="foot_legal2">本站所引用的法规、政策原文均已注明来源，其著作权归原作者或相关官方机构所有；一切以官方发布的最新版本为准。</p>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

@@ -101,10 +101,13 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
 }
 .nav-links a:hover { color: var(--gold); }
 
-/* 汉堡菜单开关（桌面隐藏，移动端显示；纯 CSS，无需 JS） */
-.nav-toggle-cb { display: none; }
+/* 汉堡菜单按钮（桌面隐藏，移动端显示；button + aria-expanded 控制） */
 .nav-toggle {
   display: none;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
@@ -478,6 +481,32 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
 .gallery-img--center { width: 380px; }
 .gallery-img:hover { transform: scale(1.02); }
 
+/* 精选实景：4 图网格 */
+.gallery-grid--feature {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  height: auto;
+  margin-top: 16px;
+}
+.gallery-shot { margin: 0; min-width: 0; }
+.gallery-shot-frame {
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, .12);
+  transition: border-color .4s ease;
+}
+.gallery-shot-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.gallery-shot:hover .gallery-shot-frame { border-color: rgba(212, 175, 55, .45); }
+.gallery-shot:hover .gallery-shot-frame img { transform: scale(1.05); }
+
 /* ===== 海浪分隔线 ====== */
 .wave-divider {
   height: 120px;
@@ -690,7 +719,7 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
     padding: 8px 24px 16px;
     box-shadow: 0 12px 24px rgba(0,0,0,0.45);
   }
-  .nav-toggle-cb:checked ~ .nav-links { display: flex; }
+  .nav-toggle[aria-expanded="true"] ~ .nav-links { display: flex; }
   .nav-links a {
     padding: 14px 4px;
     width: 100%;
@@ -698,11 +727,12 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
     border-bottom: 1px solid rgba(255,255,255,0.06);
   }
   .nav-links a:last-child { border-bottom: none; }
-  .nav-toggle-cb:checked ~ .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .nav-toggle-cb:checked ~ .nav-toggle span:nth-child(2) { opacity: 0; }
-  .nav-toggle-cb:checked ~ .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  /* Hero */
+  /* Hero：窄屏仅用 poster 背景，不加载 10MB 视频 */
+  .hero-video { display: none; }
   .hero-title { font-size: 56px; line-height: 72px; }
   .hero-content { width: 100%; }
   .hero-slogan { display: none; }
@@ -717,6 +747,8 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
   .about-titleblock .section-title { font-size: 28px; }
   .gallery-col { flex-direction: column; width: 100%; }
   .gallery-img--center { width: 100%; }
+  .gallery-grid--feature { grid-template-columns: repeat(2, 1fr); }
+  .gallery-shot-frame { height: 180px; }
 }
 
 @media (max-width: 480px) {
@@ -1016,5 +1048,158 @@ img, svg, video, iframe { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .book-carousel-ring,
   .book-face { transition: none; }
+}
+
+/* ===== AI 拾光阁 · The AI Lantern（灯阵背景）===== */
+.lantern {
+  position: relative;
+  padding: 96px 0 84px;
+  background:
+    radial-gradient(ellipse 58% 46% at 50% 30%, rgba(212,175,55,0.10), transparent 72%),
+    url("assets/ai-lantern-bg.jpg") center 40% / cover no-repeat,
+    var(--navy);
+  overflow: hidden;
+}
+/* 上深—中部渐亮—下深：让灯阵透出来，同时保证标题与卡片文字清晰 */
+.lantern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11,18,33,0.78) 0%, rgba(11,18,33,0.40) 33%, rgba(11,18,33,0.54) 70%, rgba(11,18,33,0.90) 100%),
+    radial-gradient(ellipse 46% 32% at 50% 26%, rgba(11,18,33,0.42), transparent 74%);
+}
+/* 左右二次压暗：中间最亮，形成“拾光”的窗口感 */
+.lantern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(11,18,33,0.50) 0%, rgba(11,18,33,0.04) 34%, rgba(11,18,33,0.04) 66%, rgba(11,18,33,0.50) 100%);
+}
+.lantern .lantern-inner { position: relative; z-index: 1; }
+.lantern-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 42px;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(11,18,33,0.92), 0 0 2px rgba(11,18,33,0.85);
+}
+.lantern-subtitle {
+  font-family: var(--font-en);
+  font-size: 15px;
+  letter-spacing: .06em;
+  color: var(--gold);
+  text-shadow: 0 1px 10px rgba(11,18,33,0.96), 0 0 22px rgba(11,18,33,0.85);
+}
+.lantern-desc {
+  font-family: var(--font-cn);
+  font-size: 16px;
+  line-height: 1.78;
+  color: rgba(226,232,240,0.92);
+  text-shadow: 0 1px 10px rgba(11,18,33,0.95), 0 0 22px rgba(11,18,33,0.78);
+  max-width: 720px;
+}
+.lantern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 20px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.lantern-card {
+  padding: 26px 22px;
+  border: 1px solid rgba(212,175,55,0.22);
+  border-radius: 14px;
+  background: rgba(11,18,33,0.66);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.lantern-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,175,55,0.55);
+  box-shadow: 0 18px 42px rgba(212,175,55,0.16);
+}
+.lantern-step {
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  opacity: .85;
+}
+.lantern-card-title {
+  margin: 10px 0 8px;
+  font-family: var(--font-cn);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+.lantern-card-desc {
+  font-family: var(--font-cn);
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--text-gray);
+}
+/* 单张「入口卡」：居中、可点击、带行动指引 */
+.lantern-card--link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.lantern-card--link .lantern-card-title { margin: 0; }
+.lantern-card--link .lantern-card-desc { max-width: 520px; }
+.lantern-card-go {
+  margin-top: 2px;
+  font-family: var(--font-cn);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: .02em;
+  transition: transform .2s ease;
+}
+.lantern-card--link:hover .lantern-card-go { transform: translateX(4px); }
+/* AI 拾光阁：科普文章卡（网格内、左对齐、可点击） */
+.lantern-card--article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 172px;
+}
+.lantern-card--article .lantern-card-title { margin: 0 0 8px; }
+.lantern-card--article .lantern-card-desc { flex: 1; }
+.lantern-card--article .lantern-card-go { margin-top: 14px; align-self: flex-start; }
+.lantern-card--article:hover .lantern-card-go { transform: translateX(4px); }
+
+@media (max-width: 768px) {
+  .lantern { padding: 64px 0 56px; background-position: center 38%; }
+  .lantern::before {
+    background: linear-gradient(180deg, rgba(11,18,33,0.86) 0%, rgba(11,18,33,0.62) 34%, rgba(11,18,33,0.72) 72%, rgba(11,18,33,0.93) 100%);
+  }
+  .lantern::after {
+    background: linear-gradient(90deg, rgba(11,18,33,0.58) 0%, rgba(11,18,33,0.10) 30%, rgba(11,18,33,0.10) 70%, rgba(11,18,33,0.58) 100%);
+  }
+  .lantern-header { margin-bottom: 30px; }
+  .lantern-subtitle { font-size: 14px; letter-spacing: .03em; max-width: 78vw; }
+  .lantern-desc { font-size: 15px; line-height: 1.72; }
+  .lantern-grid { grid-template-columns: 1fr; gap: 14px; }
+  .lantern-card { padding: 22px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern-card { transition: none; }
+  .lantern-card:hover { transform: none; }
 }
 

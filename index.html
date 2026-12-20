@@ -7,14 +7,19 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title data-i18n-title="title_index">航运派 · William | 国际航运物流专家</title>
+  <meta name="description" content="航运派 William 个人网站，聚焦国际航运物流与货代实操，汇集美加线港口周报、行业洞察、知识库、AI 拾光阁与潮汐漫读，并提供世界时间、术语表、船公司查询等工具，一站式获取资讯与实操资源。" />
+  <link rel="canonical" href="https://www.transpi.cn/" />
+  <link rel="icon" type="image/png" href="assets/logo-square.png" />
+  <link rel="apple-touch-icon" href="assets/logo-square.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=tidebooks4-20261025" />
-  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261024" />
-  <script src="assets/i18n.js?v=i18n5-20261028" defer></script>
+  <link rel="stylesheet" href="styles.css?v=tidebooks11-20261125" />
+  <link rel="stylesheet" href="assets/i18n.css?v=i18n-20261117" />
+  <script src="assets/i18n.js?v=i28-20261125" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip_link">跳转到主内容</a>
 
   
   
@@ -25,28 +30,29 @@
   <!-- 导航栏 -->
   <nav class="nav">
     <div class="container nav-inner">
-      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" /><span data-i18n="brand_nav">航运派</span></div>
+      <div class="nav-brand"><img src="assets/logo-square.png" alt="航运派" class="nav-logo" width="36" height="36" decoding="async" /><span data-i18n="brand_nav">航运派</span></div>
 <div class="nav-actions">
-            <input type="checkbox" id="navToggle" class="nav-toggle-cb" />
         <div class="lang-switch" role="group" aria-label="Language / 语言">
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
         </div>
-        <label for="navToggle" class="nav-toggle" aria-label="展开导航菜单"><span></span><span></span><span></span></label>
-        <div class="nav-links">
+        <button type="button" id="navToggle" class="nav-toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="navLinks">
         <a href="about.html" data-i18n="nav_about">关于</a>
         <a href="#about" data-i18n="nav_column">专栏</a>
-        <a href="#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="#tools" data-i18n="nav_tools">实用工具</a>
+        <a href="#lantern" data-i18n="nav_lantern">AI 拾光阁</a>
+        <a href="#books" data-i18n="nav_books">潮汐漫读</a>
         <a href="contact.html" data-i18n="nav_contact">联系</a>
+      </div>
       </div>
       </div>
     </div>
   </nav>
 
   <!-- Hero 区域 -->
-  <header class="hero">
-    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-ocean-poster.jpg">
+  <header class="hero" id="main" tabindex="-1">
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-ocean-poster.jpg">
       <source src="assets/hero-ocean.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
@@ -82,14 +88,14 @@
       <div class="expertise-grid">
         <a class="expertise-card" href="article-knowledge-list.html">
           <div class="card-icon">
-            <img src="assets/card-icon-knowledge.png" alt="航运知识库" width="44" height="44" />
+            <img src="assets/card-icon-knowledge.png" alt="航运知识库" width="44" height="44" loading="lazy" decoding="async" />
           </div>
           <h3 class="card-title" data-i18n="card_knowledge">航运知识库</h3>
           <p class="card-desc" data-i18n="card_knowledge_d">系统性梳理航运物流知识框架，打造可复用的方法论与最佳实践</p>
         </a>
         <a class="expertise-card" href="article-insight-list.html">
           <div class="card-icon">
-            <img src="assets/card-icon-insight.png" alt="行业洞察分析" width="44" height="44" />
+            <img src="assets/card-icon-insight.png" alt="行业洞察分析" width="44" height="44" loading="lazy" decoding="async" />
           </div>
           <h3 class="card-title" data-i18n="card_insight">行业洞察分析</h3>
           <p class="card-desc" data-i18n="card_insight_d">追踪运价波动、港口动态与政策变化，提供具有前瞻性的市场解读</p>
@@ -170,17 +176,16 @@
           <h3 class="tool-title" data-i18n="tool_quote">货代报价单生成器</h3>
           <p class="tool-desc" data-i18n="tool_quote_d">海运整柜 / 拼箱、空运、铁路与全程物流报价一键生成，支持多币种、Logo、条款与导出 PDF，专业又省时</p>
         </a>
-        <a class="tool-card" href="tool-worldtime.html">
+        <a class="tool-card" href="glossary.html">
           <div class="tool-icon">
             <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="44" height="44" rx="10" fill="#D4AF37" fill-opacity="0.15" />
-              <circle cx="22" cy="22" r="9" stroke="#D4AF37" stroke-width="2" />
-              <path d="M22 16v6l4 3" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M13 22h-2M33 22h-2M22 13v-2M22 33v-2" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+              <path d="M14 13c3-2 7-2 8 1 1-3 5-3 8-1v18c-3-2-7-2-8 1-1-3-5-3-8-1z" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round" />
+              <path d="M22 14v18" stroke="#D4AF37" stroke-width="2" />
             </svg>
           </div>
-          <h3 class="tool-title" data-i18n="tool_worldtime">世界时间</h3>
-          <p class="tool-desc" data-i18n="tool_worldtime_d">上海、新加坡、鹿特丹、洛杉矶等核心航运城市实时本地时间对照，跨时区沟通不再算错点</p>
+          <h3 class="tool-title" data-i18n="tool_glossary">航运术语表 · 中英对照</h3>
+          <p class="tool-desc" data-i18n="tool_glossary_d">805 条航运核心术语中英文对照与释义，支持英文缩写、中文名称或释义关键词实时搜索，A–Z 字母索引快速定位，阅读本专栏文章时的随手速查工具</p>
         </a>
         <a class="tool-card" href="tool-carriers.html">
           <div class="tool-icon">
@@ -205,16 +210,17 @@
           <h3 class="tool-title" data-i18n="tool_ports">中国沿海港口平台导航</h3>
           <p class="tool-desc" data-i18n="tool_ports_d">环渤海、长三角、东南沿海、珠三角主要港口官方业务操作与查询平台一站直达：电子放箱、VGM、提货单、船期箱货查询、报关申报</p>
         </a>
-        <a class="tool-card" href="glossary.html">
+        <a class="tool-card" href="tool-worldtime.html">
           <div class="tool-icon">
             <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="44" height="44" rx="10" fill="#D4AF37" fill-opacity="0.15" />
-              <path d="M14 13c3-2 7-2 8 1 1-3 5-3 8-1v18c-3-2-7-2-8 1-1-3-5-3-8-1z" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round" />
-              <path d="M22 14v18" stroke="#D4AF37" stroke-width="2" />
+              <circle cx="22" cy="22" r="9" stroke="#D4AF37" stroke-width="2" />
+              <path d="M22 16v6l4 3" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M13 22h-2M33 22h-2M22 13v-2M22 33v-2" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="tool-title" data-i18n="tool_glossary">航运术语表 · 中英对照</h3>
-          <p class="tool-desc" data-i18n="tool_glossary_d">805 条航运核心术语中英文对照与释义，支持英文缩写、中文名称或释义关键词实时搜索，A–Z 字母索引快速定位，阅读本专栏文章时的随手速查工具</p>
+          <h3 class="tool-title" data-i18n="tool_worldtime">世界时间</h3>
+          <p class="tool-desc" data-i18n="tool_worldtime_d">上海、新加坡、鹿特丹、洛杉矶等核心航运城市实时本地时间对照，跨时区沟通不再算错点</p>
         </a>
         <a class="tool-card" href="tool-unit-converter.html">
           <div class="tool-icon">
@@ -278,6 +284,60 @@
           <p class="tool-desc" data-i18n="tool_rename_d">选择文件、设定重命名规则、实时预览新文件名，并导出 Windows / Mac / Linux 一键改名脚本，文件仅在本地处理、不上传</p>
         </a>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 拾光阁 -->
+  <section class="lantern" id="lantern">
+    <div class="container lantern-inner">
+      <div class="lantern-header">
+        <span class="eyebrow">GATHER THE LIGHT</span>
+        <h2 class="section-title" data-i18n="lantern_title">AI 拾光阁</h2>
+        <p class="lantern-subtitle" data-i18n="lantern_subtitle">一盏灯，照见 AI 的入门之路</p>
+        <p class="lantern-desc" data-i18n="lantern_desc">很多朋友想学 AI，却常常苦恼文章如潮，术语如雾，越看越散。于是有了 AI 拾光阁——不教你一次看尽所有，只把散落的知识，收成几条可走的路：从概念到工具，从提问到取舍，一程一程，陪你走。先拾一束光，便是出发。</p>
+      </div>
+      <a class="lantern-card lantern-card--link" href="ai-glossary.html">
+        <h3 class="lantern-card-title" data-i18n="lantern_glossary_title">AI 术语表 · 中英对照</h3>
+        <p class="lantern-card-desc" data-i18n="lantern_glossary_desc">覆盖基础概念、大模型、提示工程到应用落地，中英双语释义，支持实时搜索与 A–Z 字母索引，随时查词不迷路。</p>
+        <span class="lantern-card-go" data-i18n="lantern_glossary_go">查看 AI 术语表 →</span>
+      </a>
+      <div class="lantern-grid">
+        <a class="lantern-card lantern-card--article" href="article-ai-hallucination.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art1_title">AI 幻觉：机器也会「一本正经地胡说」</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art1_desc">为什么 AI 会编造看似合理的错误？如何识别与防范，学会和它共存。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
+        <a class="lantern-card lantern-card--article" href="article-ai-copyright.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art2_title">AI 版权风险：谁拥有机器写出来的东西？</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art2_desc">训练数据侵权、生成内容权属与「风格」边界，全球法规怎么看。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
+        <a class="lantern-card lantern-card--article" href="article-ai-privacy.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art3_title">AI 隐私边界：便利的尽头是数据吗？</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art3_desc">输入泄露、训练反推、提示注入三类风险，个人与企业如何守住边界。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
+        <a class="lantern-card lantern-card--article" href="article-ai-worldmodel.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art4_title">什么是世界模型：AI 心里的"小世界"</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art4_desc">从"在梦里学开车"到 Genie、Cosmos、World Labs，看 AI 如何认识并预演物理世界。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
+        <a class="lantern-card lantern-card--article" href="article-ai-api.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art5_title">第一次接入 API：写给普通人的困惑地图</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art5_desc">从申请密钥到把 Kimi 接入 WorkBuddy，全程不写代码，陪你走完第一次接入的路。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
+        <a class="lantern-card lantern-card--article" href="article-ai-models.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art6_title">国内外主要大模型：一张地图，认识群星</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art6_desc">GPT、Claude、Kimi、DeepSeek……不谈跑分，陪你认一认这片星空，看清谁是谁、谁擅长什么。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
+        <a class="lantern-card lantern-card--article" href="article-ai-harness.html">
+          <h3 class="lantern-card-title" data-i18n="lantern_art7_title">什么是 DeepSeek Harness：给大模型套上「马具」</h3>
+          <p class="lantern-card-desc" data-i18n="lantern_art7_desc">它不是模型，是让模型干活的底座。一切皆插件、全程留痕，附官方安全提醒。</p>
+          <span class="lantern-card-go" data-i18n="lantern_art_go">阅读全文 →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -384,6 +444,20 @@
           <div class="gallery-img" style="background-image:url('assets/gallery-c.jpg')"></div>
         </div>
       </div>
+      <div class="gallery-grid gallery-grid--feature">
+        <div class="gallery-shot">
+          <div class="gallery-shot-frame"><img src="assets/gallery-yard.jpg" alt="堆场里层层堆叠的 COSCO、阳明海运集装箱，蓝天白云下的码头堆场" loading="lazy" decoding="async" width="1920" height="1442" /></div>
+        </div>
+        <div class="gallery-shot">
+          <div class="gallery-shot-frame"><img src="assets/gallery-terminal.jpg" alt="俯瞰集装箱码头，岸桥、集卡与堆叠集装箱排列整齐，远处是连绵山峦" loading="lazy" decoding="async" width="1441" height="1920" /></div>
+        </div>
+        <div class="gallery-shot">
+          <div class="gallery-shot-frame"><img src="assets/gallery-lift.jpg" alt="宁波舟山港红色岸桥下，长荣海运货轮停泊装卸，桥吊臂架林立" loading="lazy" decoding="async" width="1920" height="1080" /></div>
+        </div>
+        <div class="gallery-shot">
+          <div class="gallery-shot-frame"><img src="assets/gallery-gantry.jpg" alt="码头上成排的红色岸桥与蓝色场桥，堆场集装箱整齐铺开" loading="lazy" decoding="async" width="1920" height="864" /></div>
+        </div>
+      </div>
     </div>
   </section>
   <!-- 实用工具 -->
@@ -398,7 +472,7 @@
       <p class="footer-tagline" data-i18n="foot_tagline">传递资讯，更传递价值</p>
       <div class="footer-divider"></div>
       <div class="footer-qr">
-        <img class="footer-qr-img" src="assets/qrcode-gh.jpg" alt="航运派 微信公众号二维码" width="132" height="132" />
+        <img class="footer-qr-img" src="assets/qrcode-gh.jpg" alt="航运派 微信公众号二维码" width="132" height="132" loading="lazy" decoding="async" />
         <p class="footer-qr-text" data-i18n="foot_qr">微信扫码 · 关注「航运派」公众号</p>
       </div>
       <div class="footer-links">
